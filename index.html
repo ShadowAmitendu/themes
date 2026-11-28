@@ -3,1781 +3,3178 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Infinite UI Gallery</title>
+		<title>ui/themes — Real-World UI Design Gallery</title>
+		<script>
+			(function () {
+				var saved = null;
+				try {
+					saved = localStorage.getItem("themes_gallery_mode");
+				} catch (e) {}
+				var mode = saved || "dark";
+				document.documentElement.setAttribute("data-theme", mode);
+			})();
+		</script>
 		<link rel="stylesheet" href="app.css" />
 	</head>
 	<body>
-		<div class="master-grid">
-			<section>
-				<div class="label">01. Neo-Brutalism</div>
-				<nav class="theme-brutal">
-					<div class="logo">BRUTAL_UI</div>
-					<div class="btn-group">
-						<button>Get Started</button>
-						<button style="background: #ff5e5e">Explore</button>
+		<header class="site-header">
+			<div class="header-inner">
+				<div class="brand-block">
+					<div class="brand-mark" aria-hidden="true">
+						<svg
+							width="15"
+							height="15"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.2"
+							stroke-linecap="round"
+							stroke-linejoin="round">
+							<path d="M12 2L2 7l10 5 10-5-10-5z" />
+							<path d="M2 17l10 5 10-5" />
+							<path d="M2 12l10 5 10-5" />
+						</svg>
 					</div>
-				</nav>
-			</section>
+					<h1 class="brand-title">ui/themes</h1>
+				</div>
+				<button
+					id="toggle-theme"
+					type="button"
+					class="btn btn-outline btn-icon"
+					title="Toggle Global Dark / Light Mode"
+					aria-label="Toggle Global Dark / Light Mode">
+					<svg
+						id="theme-icon"
+						width="16"
+						height="16"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round">
+						<circle cx="12" cy="12" r="4" />
+						<path d="M12 2v2" />
+						<path d="M12 20v2" />
+						<path d="m4.93 4.93 1.41 1.41" />
+						<path d="m17.66 17.66 1.41 1.41" />
+						<path d="M2 12h2" />
+						<path d="M20 12h2" />
+						<path d="m6.34 17.66-1.41 1.41" />
+						<path d="m19.07 4.93-1.41 1.41" />
+					</svg>
+				</button>
+			</div>
+		</header>
 
-			<section>
-				<div class="label">02. Glassmorphism</div>
-				<nav class="theme-glass">
-					<div class="logo">GLASS_UI</div>
-					<div class="btn-group">
-						<button>Sign In</button>
-						<button style="opacity: 0.6">Learn More</button>
+		<main class="main-container">
+			<div class="filters-bar">
+				<div class="filters-top">
+					<div class="filters-info">
+						<span class="shadcn-badge" id="total-badge">132 themes</span>
+						<span class="shadcn-badge outline">Verified Live Links</span>
+						<span class="brand-sub"
+							>Real-world design systems, product UIs &amp; palettes with
+							authentic typefaces and Dark/Light previews.</span
+						>
 					</div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">03. Neumorphism</div>
-				<nav class="theme-neu">
-					<div class="logo">NEU_NAV</div>
-					<div class="btn-group">
-						<button>Push</button><button>Hover</button>
+					<div class="cmd-search">
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true">
+							<circle cx="11" cy="11" r="8" />
+							<path d="m21 21-4.3-4.3" />
+						</svg>
+						<input
+							id="search"
+							type="search"
+							placeholder="Search themes, fonts, or styles…" />
+						<span class="kbd-hint">/</span>
 					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">04. Claymorphism</div>
-				<nav class="theme-clay">
-					<div class="logo">CLAY_NAV</div>
-					<div class="btn-group"><button>Start</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">05. Minimalism (Flat 2.0)</div>
-				<nav class="theme-flat2">
-					<div class="logo">FLAT_2.0</div>
-					<div class="btn-group"><button>Action</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">06. Flat Design</div>
-				<nav class="theme-flat">
-					<div class="logo">FLAT_ORIGIN</div>
-					<div class="btn-group"><button>SUBMIT</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">07. Material Design</div>
-				<nav class="theme-material">
-					<div class="logo">MD_SYSTEM</div>
-					<div class="btn-group"><button>Click</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">08. Skeuomorphism</div>
-				<nav class="theme-skeuo">
-					<div class="logo">REAL_UI</div>
-					<div class="btn-group"><button>Press</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">09. Dark UI</div>
-				<nav class="theme-dark">
-					<div class="logo">NIGHT_NAV</div>
-					<div class="btn-group"><button>Toggle</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">10. Cyberpunk</div>
-				<nav class="theme-cyber">
-					<div class="logo">NEO_TOKYO</div>
-					<div class="btn-group"><button>CONNECT</button></div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">11. Bento Grid</div>
-				<nav class="theme-bento">
-					<div class="logo">Bento.Box</div>
-					<div class="btn-group"><button>Add</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">12. Card-Based</div>
-				<nav class="theme-card">
-					<div class="theme-card-inner">
-						<div class="logo">CARD_UI</div>
-						<button style="background: #6366f1; color: white">Action</button>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">13. Aurora UI</div>
-				<nav class="theme-aurora">
-					<div class="logo">GLOW_NAV</div>
-					<div class="btn-group"><button>Launch</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">14. Retro Y2K</div>
-				<nav class="theme-y2k">
-					<div class="logo">CYBER_CHICK</div>
-					<div class="btn-group"><button>CLICK_ME</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">15. Data-Dense</div>
-				<nav class="theme-data">
-					<div class="logo">SYS_STATUS: OK</div>
-					<div class="btn-group">
-						<button>EXECUTE</button><button>LOGS</button>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">16. Micro-Interaction</div>
-				<nav class="theme-micro">
-					<div class="logo">BOUNCE_UI</div>
-					<div class="btn-group"><button>Hover Me</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">17. Scroll-Story</div>
-				<nav class="theme-scroll">
-					<div class="logo">CHAPTER_01</div>
-					<div class="btn-group">
-						<button
-							style="
-								background: transparent;
-								border: 1px solid #fff;
-								color: #fff;
-							">
-							Continue
-						</button>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">18. AI-First</div>
-				<nav class="theme-ai">
-					<div class="logo">✦ Assistant</div>
-					<div class="btn-group"><button>Ask anything</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">19. Monochrome</div>
-				<nav class="theme-mono">
-					<div class="logo">BLACK_WHITE</div>
-					<div class="btn-group"><button>Button</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">20. Typographic</div>
-				<nav class="theme-typo">
-					<div class="logo">TYPE</div>
-					<div class="btn-group"><button>Read More</button></div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">21. Swiss / International</div>
-				<nav class="theme-swiss">
-					<div class="logo">HELVETICA</div>
-					<div class="btn-group"><button>GRID</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">22. Bauhaus-Inspired</div>
-				<nav class="theme-bauhaus">
-					<div class="logo">FORM_FUNCTION</div>
-					<div class="btn-group"><button>●</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">23. Maximalism</div>
-				<nav class="theme-max">
-					<div class="logo">MORE IS MORE</div>
-					<div class="btn-group"><button>LOUD ACTION</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">24. Editorial / Magazine</div>
-				<nav class="theme-editorial">
-					<div class="logo">The Gazette</div>
-					<div class="btn-group"><button>Read Article</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">25. Motion-First</div>
-				<nav class="theme-motion">
-					<div class="logo">DYNAMIC_UI</div>
-					<div class="btn-group"><button>Interact</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">26. Spatial / 3D</div>
-				<nav class="theme-spatial">
-					<div class="logo">DEPTH_UI</div>
-					<div class="btn-group"><button>Enter</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">27. Isometric</div>
-				<nav class="theme-isometric">
-					<div class="logo">ISO_VIEW</div>
-					<div class="btn-group"><button>Build</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">28. Illustration-Driven</div>
-				<nav class="theme-illus">
-					<div class="logo">Doodle.UI</div>
-					<div class="btn-group"><button>Play</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">29. Organic / Natural</div>
-				<nav class="theme-organic">
-					<div class="logo">Leafy_Nav</div>
-					<div class="btn-group"><button>Grow</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">30. Cyber Minimalism</div>
-				<nav class="theme-cyber-min">
-					<div class="logo">NULL_PTR</div>
-					<div class="btn-group"><button>root@user</button></div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">31. Dashboard / Data Viz</div>
-				<nav class="theme-dashboard">
-					<div class="logo">METRICS_v2</div>
-					<div class="btn-group"><button>Refresh Data</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">32. Accessibility-First</div>
-				<nav class="theme-a11y">
-					<div class="logo">HIGH_CONTRAST</div>
-					<div class="btn-group"><button>ENLARGE TEXT</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">33. Terminal / Developer</div>
-				<nav class="theme-terminal">
-					<div class="logo">admin@null:~$</div>
-					<div class="btn-group"><button>./run_build</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">34. Anti-Design</div>
-				<nav class="theme-anti">
-					<div class="logo">CHAOS</div>
-					<div class="btn-group"><button>DO NOT CLICK</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">35. Spatial / XR</div>
-				<nav class="theme-xr">
-					<div class="logo">Vision_OS</div>
-					<div class="btn-group"><button>Immerse</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">36. Memphis Style</div>
-				<nav class="theme-memphis">
-					<div class="logo">Pattern.84</div>
-					<div class="btn-group"><button>Action!</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">37. Vaporwave</div>
-				<nav class="theme-vapor">
-					<div class="logo">ＶＩＢＥＳ</div>
-					<div class="btn-group"><button>ＥＮＴＥＲ</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">38. Classic Brutalism</div>
-				<nav class="theme-classic-brutal">
-					<div class="logo">RAW_CONCRETE</div>
-					<div class="btn-group"><button>CONSTRUCT</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">39. Scandinavian Min.</div>
-				<nav class="theme-scandi">
-					<div class="logo">NORDIC</div>
-					<div class="btn-group"><button>Simple</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">40. Japandi</div>
-				<nav class="theme-japandi">
-					<div class="logo">Zen_Focus</div>
-					<div class="btn-group"><button>Balance</button></div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">41. Futurism</div>
-				<nav class="theme-futurism">
-					<div class="logo">NEXT_GEN</div>
-					<div class="btn-group"><button>WARP</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">42. Industrial Design</div>
-				<nav class="theme-industrial">
-					<div class="logo">HEAVY_MACHINERY</div>
-					<div class="btn-group"><button>ENGAGE</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">43. High-Tech</div>
-				<nav class="theme-hitech">
-					<div class="logo">CYBER.SEC</div>
-					<div class="btn-group"><button>ENCRYPT</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">44. Low-Poly</div>
-				<nav class="theme-lowpoly">
-					<div class="logo">POLY_NAV</div>
-					<div class="btn-group"><button>RENDER</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">45. Pixel Art</div>
-				<nav class="theme-pixel">
-					<div class="logo">8_BIT</div>
-					<div class="btn-group"><button>START</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">46. Hand-Drawn</div>
-				<nav class="theme-sketch">
-					<div class="logo">Doodle_Net</div>
-					<div class="btn-group"><button>Pencil</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">47. Comic / Cartoon</div>
-				<nav class="theme-comic">
-					<div class="logo">POW! UI</div>
-					<div class="btn-group"><button>CLICK!</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">48. Retro Futurism</div>
-				<nav class="theme-retrofuturism">
-					<div class="logo">NEON_CITY</div>
-					<div class="btn-group"><button>DRIFT</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">49. Art Deco</div>
-				<nav class="theme-artdeco">
-					<div class="logo">THE GATSBY</div>
-					<div class="btn-group"><button>ELITE</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">50. Art Nouveau</div>
-				<nav class="theme-artnouveau">
-					<div class="logo">Flora_UI</div>
-					<div class="btn-group"><button>Bloom</button></div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">51. Liquid / Fluid</div>
-				<nav class="theme-liquid">
-					<div class="logo">FLOW.UI</div>
-					<div class="btn-group"><button>Stream</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">52. Morphing UI</div>
-				<nav class="theme-morph">
-					<div class="logo">SHAPE_SHIFT</div>
-					<div class="btn-group"><button>Morph</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">53. Glass Neon</div>
-				<nav class="theme-glassneon">
-					<div class="logo">NEON.CTRL</div>
-					<div class="btn-group"><button>Ignite</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">54. Holographic</div>
-				<nav class="theme-holographic">
-					<div class="logo">VIRTUAL_NAV</div>
-					<div class="btn-group"><button>Sync</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">55. Gradient Mesh</div>
-				<nav class="theme-mesh">
-					<div class="logo">Soft.Waves</div>
-					<div class="btn-group"><button>Drift</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">56. Abstract Geometry</div>
-				<nav class="theme-abstract">
-					<div class="logo">GEO_MATH</div>
-					<div class="btn-group"><button>Solve</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">57. Split-Screen</div>
-				<nav class="theme-split">
-					<div class="logo">DUALITY</div>
-					<div class="btn-group"><button>Choice</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">58. Asymmetrical</div>
-				<nav class="theme-asym">
-					<div class="logo">OFF_CENTER</div>
-					<div class="btn-group"><button>Balance</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">59. Magazine Grid</div>
-				<nav class="theme-mag-grid">
-					<div class="logo">The Feature</div>
-					<div class="btn-group"><button>Issue #1</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">60. Hero-Centric</div>
-				<nav class="theme-hero">
-					<div class="logo">BIG_IMPACT</div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">61. One-Page Scroll</div>
-				<nav class="theme-scroll-ui">
-					<div class="logo">SEC_01</div>
-					<div class="btn-group"><button>Next</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">62. Storytelling Narrative</div>
-				<nav class="theme-narrative">
-					<div class="logo">The Odyssey</div>
-					<div class="btn-group"><button>Begin</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">63. Bento Dashboard</div>
-				<nav class="theme-bento-dash">
-					<div class="logo">User_Stats</div>
-					<div class="btn-group"><button>Settings</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">64. App-Like Web</div>
-				<nav class="theme-app">
-					<div class="logo">iCloud</div>
-					<div class="btn-group"><button>Edit</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">65. Floating Panel</div>
-				<nav class="theme-floating">
-					<div class="theme-floating-inner">
-						<div class="logo">FLOAT.IO</div>
-						<button style="background: #000; color: #fff">Fly</button>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">66. Overlay-Based</div>
-				<nav class="theme-overlay">
-					<div class="logo">SPACE.X</div>
-					<div class="btn-group"><button>Launch</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">67. Edge-to-Edge</div>
-				<nav class="theme-edge">
-					<div class="logo">BORDERLESS</div>
-					<div class="btn-group" style="padding-right: 20px">
-						<button>Full</button>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">68. Fullscreen Immersive</div>
-				<nav class="theme-immersive">
-					<div class="logo">CINEMA</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">69. Soft Gradient</div>
-				<nav class="theme-soft-grad">
-					<div class="logo">Misty.Morning</div>
-					<div class="btn-group"><button>Relax</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">70. Noise / Grain</div>
-				<nav class="theme-noise">
-					<div class="logo">Analog_Feel</div>
-					<div class="btn-group"><button>Record</button></div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">71. Glass Dark UI</div>
-				<nav class="theme-glass-dark">
-					<div class="logo">OBSIDIAN.IO</div>
-					<div class="btn-group"><button>Access</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">72. Futuristic HUD</div>
-				<nav class="theme-hud">
-					<div class="logo">TARGET_LOCKED</div>
-					<div class="btn-group"><button>ENGAGE</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">73. Cyber Dashboard</div>
-				<nav class="theme-cyber-dash">
-					<div class="logo">NET_RUNNER</div>
-					<div class="btn-group"><button>BREACH</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">74. AI Assistant Interface</div>
-				<nav class="theme-ai-ui">
-					<div class="logo">Gemini_Core</div>
-					<div class="btn-group"><button>Think</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">75. Skeletal UI (Loading)</div>
-				<nav class="theme-skeletal">
-					<div class="logo">Loading...</div>
-					<div class="btn-group"><button>Action</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">76. Wireframe-First</div>
-				<nav class="theme-wireframe">
-					<div class="logo">Placeholder</div>
-					<div class="btn-group"><button>Btn_Primary</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">77. Blueprint UI</div>
-				<nav class="theme-blueprint">
-					<div class="logo">ARCH_PROJ_01</div>
-					<div class="btn-group"><button>Build</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">78. Terminal Green-Screen</div>
-				<nav class="theme-green-screen">
-					<div class="logo">C:\>_</div>
-					<div class="btn-group"><button>EXIT</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">79. ASCII UI</div>
-				<nav class="theme-ascii">
-					<div class="logo">ROOT</div>
-					<div class="btn-group"><button>[ Enter ]</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">80. Monospaced Dev</div>
-				<nav class="theme-dev">
-					<div class="logo">function Init</div>
-					<div class="btn-group"><button>deploy</button></div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">81. Minimal Analytics</div>
-				<nav class="theme-dash-min">
-					<div class="logo">Daily_Revenue</div>
-					<div class="btn-group"><button>Export CSV</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">82. Dynamic Color</div>
-				<nav class="theme-dynamic">
-					<div class="logo">Chameleon_UI</div>
-					<div class="btn-group"><button>Cycle</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">83. Algorithmic / Generative</div>
-				<nav class="theme-generative">
-					<div class="logo">Gen.Code_04</div>
-					<div class="btn-group">
-						<button style="z-index: 1">Re-Gen</button>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">84. Adaptive UI</div>
-				<nav class="theme-adaptive">
-					<div class="logo">Auto_Light_Dark</div>
-					<div class="btn-group"><button>System Default</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">85. Responsive-First</div>
-				<nav class="theme-responsive">
-					<div class="logo">FLEX_GRID</div>
-					<div class="btn-group"><button>Resizer</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">86. Contextual UI</div>
-				<nav class="theme-contextual">
-					<div class="logo">Smart_Status</div>
-					<div class="btn-group"><button>Update</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">87. Progressive Disclosure</div>
-				<nav class="theme-disclosure">
-					<div class="logo">Hover to Reveal</div>
-					<div class="btn-group"><button>Hidden Action</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">88. Ambient UI</div>
-				<nav class="theme-ambient">
-					<div class="logo">Soft_Glow</div>
-					<div class="btn-group"><button>Aura</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">89. Invisible UI</div>
-				<nav class="theme-invisible">
-					<div class="logo">Hidden_Nav</div>
-					<div class="btn-group"><button>Reveal</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">90. Gesture-Driven</div>
-				<nav class="theme-gesture">
-					<div class="logo">Swipe_Right -></div>
-					<div class="btn-group"><button>Drag</button></div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">91. Voice-First UI</div>
-				<nav class="theme-voice">
-					<div class="logo">Listening...</div>
-					<div class="btn-group"><button>Mute</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">92. Zero-UI</div>
-				<nav class="theme-zero">
-					<div class="logo">Ambient_Sensors</div>
-					<div class="btn-group"><button>Automate</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">93. Adaptive Dark-Light</div>
-				<nav class="theme-adaptive-dl">
-					<div class="logo">OS_SYNC</div>
-					<div class="btn-group"><button>Switch</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">94. Smart Personalization</div>
-				<nav class="theme-personal">
-					<div class="logo">User_Dashboard</div>
-					<div class="btn-group"><button>Profile</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">95. Layered Depth</div>
-				<nav class="theme-layered">
-					<div class="logo">Z-INDEX_MAX</div>
-					<div class="btn-group"><button>Lift</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">96. Parallax Depth</div>
-				<nav class="theme-parallax">
-					<div class="logo">INFINITY</div>
-					<div class="btn-group"><button>Scroll</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">97. Floating Card Stack</div>
-				<nav class="theme-stack">
-					<div class="theme-stack-card">
-						<div class="logo">Stack_UI</div>
-						<button>Next Card</button>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">98. Morphic Transition</div>
-				<nav class="theme-morphic">
-					<div class="logo">MORPH_01</div>
-					<div class="btn-group"><button>Transform</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">99. Physics-Based</div>
-				<nav class="theme-physics">
-					<div class="logo">GRAVITY</div>
-					<div class="btn-group"><button>Bounce</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">100. Liquid Motion</div>
-				<nav class="theme-liquid-motion">
-					<div class="logo">Viscous_UI</div>
-					<div class="btn-group"><button>Flow</button></div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">101. Elastic UI</div>
-				<nav class="theme-elastic" style="background: #f1f2f6">
-					<div class="logo">BOUNCY</div>
-					<div class="btn-group"><button>Stretch</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">102. Magnetic Hover</div>
-				<nav class="theme-magnetic">
-					<div class="logo">ATTRACT</div>
-					<div class="btn-group"><button>Hover Near</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">103. Particle Interaction</div>
-				<nav class="theme-particle">
-					<div class="logo">ATOM_UI</div>
-					<div class="btn-group"><button>Orbit</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">104. Noise-Driven</div>
-				<nav class="theme-noise-driven">
-					<div class="logo">GRAIN_CTRL</div>
-					<div class="btn-group">
-						<button style="background: #fff; color: #000">Static</button>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">105. Glitch UI</div>
-				<nav class="theme-glitch">
-					<div class="logo">SYSTEM_ERR</div>
-					<div class="btn-group">
-						<button style="background: #f00">FIX_IT</button>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">106. Scanline Retro</div>
-				<nav class="theme-scanline">
-					<div class="logo">CRT_DISPLAY</div>
-					<div class="btn-group">
-						<button
-							style="
-								background: transparent;
-								border: 1px solid #0f0;
-								color: #0f0;
-							">
-							REBOOT
-						</button>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">107. Digital Matrix</div>
-				<nav class="theme-matrix">
-					<div class="logo">NEO_CONNECTED</div>
-					<div class="btn-group"><button>ENTER</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">108. Data Sculpture</div>
-				<nav class="theme-sculpture">
-					<div class="logo">ORGANIC_DATA</div>
-					<div class="btn-group"><button>Mould</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">109. Info-Graphic</div>
-				<nav class="theme-infographic">
-					<div class="logo">REPORT_2026</div>
-					<div class="btn-group"><button>View Data</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">110. Exp. Editorial</div>
-				<nav class="theme-exp-editorial">
-					<div class="logo">AVANT</div>
-					<div class="btn-group" style="position: absolute; right: 20px">
-						<button>Read</button>
-					</div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">111. Bold Typography</div>
-				<nav class="theme-poster">
-					<div class="logo">BOLD.</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">112. Split-Flow</div>
-				<nav class="theme-splitflow">
-					<div class="logo">SIDE_A</div>
-					<div class="btn-group"><button>Side B</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">113. Mosaic Layout</div>
-				<nav class="theme-mosaic">
-					<div>Tile 1</div>
-					<div>Tile 2</div>
-					<div>Tile 3</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">114. Timeline-Driven</div>
-				<nav class="theme-timeline">
-					<div class="logo">Event_Log</div>
-					<div class="btn-group"><button>Previous</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">115. Metro UI</div>
-				<nav class="theme-metro">
-					<div class="logo">Start</div>
-					<div class="btn-group"><button>Tile</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">116. Fluent Design</div>
-				<nav class="theme-fluent">
-					<div class="logo">Windows_11</div>
-					<div class="btn-group"><button>Acrylic</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">117. Aero Glass</div>
-				<nav class="theme-aero">
-					<div class="logo">Vista_Glass</div>
-					<div class="btn-group"><button>OK</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">118. Ribbon UI</div>
-				<nav class="theme-ribbon">
-					<div class="logo">Home Tab</div>
-					<div class="btn-group">
-						<button>Paste</button><button>Copy</button>
-					</div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">119. Command Palette</div>
-				<nav class="theme-palette">
-					<div class="logo">Search Files...</div>
-					<div class="btn-group"><button>Ctrl + P</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">120. Dock-Based UI</div>
-				<nav class="theme-dock-wrap">
-					<div class="theme-dock">
-						<div></div>
-						<div></div>
-						<div></div>
-						<div></div>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">121. Sidebar-Centric</div>
-				<nav class="theme-sidebar-layout">
-					<div class="side"></div>
-					<div class="content">Dashboard Content</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">122. Top-Bar Productivity</div>
-				<nav class="theme-topbar">
-					<div class="logo">FILE</div>
-					<div style="font-size: 0.7rem">EDIT</div>
-					<div style="font-size: 0.7rem">VIEW</div>
-					<div style="font-size: 0.7rem">HELP</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">123. Split-Pane</div>
-				<nav class="theme-splitpane">
-					<div class="pane">index.html</div>
-					<div class="divider"></div>
-					<div class="pane">style.css</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">124. Master-Detail</div>
-				<nav class="theme-master-detail">
-					<div class="master">Item List<br />Item 01<br />Item 02</div>
-					<div class="detail">Details for Item 01</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">125. Workspace Canvas</div>
-				<nav class="theme-workspace">
-					<div class="logo">Project_A</div>
-					<div class="btn-group"><button>Zoom 100%</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">126. Infinite Canvas</div>
-				<nav class="theme-infinite">
-					<div class="logo" style="font-size: 3rem">- ∞ +</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">127. Node-Based</div>
-				<nav class="theme-node">
-					<div class="theme-node-box">Color_Invert</div>
-					<div style="width: 40px; height: 1px; background: #555"></div>
-					<div class="theme-node-box">Output</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">128. Graph-Based</div>
-				<nav class="theme-graph">
-					<div class="dot"></div>
+				</div>
+				<div class="tabs-scroll">
 					<div
-						style="
-							width: 100px;
-							height: 1px;
-							background: #3b82f6;
-							opacity: 0.3;
-						"></div>
-					<div class="dot"></div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">129. Flowchart UI</div>
-				<nav class="theme-flowchart">
-					<div class="node">Start</div>
-					<div class="arrow"></div>
-					<div class="node">Process</div>
-				</nav>
-			</section>
+						id="category-strip"
+						class="tabs-list"
+						role="tablist"
+						aria-label="Theme categories"></div>
+				</div>
+			</div>
 
-			<section>
-				<div class="label">130. Kanban Board</div>
-				<nav class="theme-kanban">
-					<div class="column">
-						<div class="item"></div>
-						<div class="item"></div>
-					</div>
-					<div class="column"><div class="item"></div></div>
-					<div class="column"></div>
-				</nav>
-			</section>
+			<div class="toolbar-meta">
+				<span id="count-label">Showing 132 of 132 real-world themes</span>
+				<span
+					>Click <strong>Components</strong> to open a full UI kit dialog with
+					a Dark/Light radial toggle.</span
+				>
+			</div>
+			<div id="themes-grid" class="themes-grid"></div>
+		</main>
 
-			<section>
-				<div class="label">131. Timeline Workspace</div>
-				<nav class="theme-timeline-work">
-					<div class="track"><div class="clip"></div></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">132. IDE Interface</div>
-				<nav class="theme-ide">
-					<div class="gutter"></div>
-					<div class="code-area">const bca = "student";</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">133. Multi-Panel Dashboard</div>
-				<nav class="theme-multi-panel">
-					<div style="grid-row: span 2"></div>
-					<div></div>
-					<div></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">134. Widget-Based UI</div>
-				<nav class="theme-widget">
-					<div class="grid-item">Weather: 24°C</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">135. Modular Block</div>
-				<nav class="theme-modular">
-					<div class="block">Modular Content Section</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">136. Component-Driven</div>
-				<nav class="theme-component">
-					<div class="logo">Button_Comp</div>
-					<div class="badge">v1.0.2</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">137. Atomic Design</div>
-				<nav class="theme-atomic">
-					<div class="molecule">
-						<div class="atom"></div>
-						Molecule_A
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">138. Design System</div>
-				<nav class="theme-ds">
-					<div class="color-token"></div>
-					<div class="font-token">Aa</div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">139. Token-Based UI</div>
-				<nav class="theme-token">
-					<div class="token-container">
-						<span class="token">React</span>
-						<span class="token">Vue</span>
-						<span class="token">Angular</span>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">140. Responsive Grid</div>
-				<nav class="theme-res-grid">
-					<div class="box"></div>
-					<div class="box"></div>
-					<div class="box"></div>
-					<div class="box"></div>
-					<div class="box"></div>
-					<div class="box"></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">141. Masonry Layout</div>
-				<nav class="theme-masonry">
-					<div class="brick" style="height: 40px"></div>
-					<div class="brick" style="height: 60px"></div>
-					<div class="brick" style="height: 30px"></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">142. Pinterest-Style</div>
-				<nav class="theme-pinterest">
-					<div class="pin">
-						<div class="pin-img"></div>
-						<div style="font-size: 0.6rem; font-weight: 700">Design Inspo</div>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">143. Carousel-Centric</div>
-				<nav class="theme-carousel">
-					<div class="track">
-						<div class="slide"></div>
-						<div class="slide"></div>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">144. Gallery UI</div>
-				<nav class="theme-gallery">
-					<div class="item"></div>
-					<div class="item"></div>
-					<div class="item"></div>
-					<div class="item"></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">145. Lightbox UI</div>
-				<nav class="theme-lightbox">
-					<div class="close">×</div>
-					<div class="content"></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">146. Full-Bleed Image</div>
-				<nav class="theme-fullbleed">
-					<div class="logo">PORTFOLIO</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">147. Cinematic UI</div>
-				<nav class="theme-cinematic">
-					<div class="logo">Paramount</div>
-					<div class="btn-group">
-						<button
-							style="background: none; color: #fff; border: 1px solid #fff">
-							Play
-						</button>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">148. Immersive Media</div>
-				<nav class="theme-immersive-media">
-					<div class="video-sim">▶</div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">149. Panorama UI</div>
-				<nav class="theme-panorama">
-					<div
-						class="logo"
-						style="background: rgba(0, 0, 0, 0.4); padding: 5px">
-						Alpine_360
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">150. Map-First UI</div>
-				<nav class="theme-map">
-					<div class="pin"></div>
-					<div class="btn-group">
-						<button style="background: #fff; color: #000">Search Area</button>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">151. Spatial Navigation</div>
-				<nav class="theme-spatial-nav">
-					<div class="logo">META_WORLD</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">152. Location-Aware</div>
-				<nav class="theme-location">
-					<div class="logo">Techno College</div>
-					<div class="btn-group"><button>Check In</button></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">153. Timeline Feed</div>
-				<nav class="theme-timeline-feed" style="position: relative">
-					<div class="dot"></div>
-					<div class="logo">Update_10:00AM</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">154. Social Feed</div>
-				<nav class="theme-social">
-					<div class="avatar"></div>
-					<div style="flex: 1; margin-left: 10px">
-						<div style="font-weight: 700; font-size: 0.7rem">User_BCA</div>
-						<div class="stats"><span>Like</span> <span>Comment</span></div>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">155. Chat Bubble</div>
-				<nav class="theme-chat">
-					<div class="theme-bubble">Hi there!</div>
-					<div class="theme-bubble alt">Hello!</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">156. Messaging-Centric</div>
-				<nav class="theme-msg-centric">
-					<div class="input-sim">Type a message...</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">157. Notification-Centric</div>
-				<nav class="theme-notif">
-					<div class="logo">Alerts</div>
-					<div class="theme-badge">5</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">158. Activity Stream</div>
-				<nav class="theme-activity">
-					<div><b>User_88</b> pushed to <b>main</b></div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">159. Feed Card Stack</div>
-				<nav class="theme-feed-stack">
-					<div class="card-layer"></div>
-					<div class="card-layer"></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">160. Infinite Scroll</div>
-				<nav class="theme-infinite-scroll">
-					<div class="item-list">
-						<div>Item #A</div>
-						<div>Item #B</div>
-						<div>Item #C</div>
-						<div>Item #D</div>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">161. Pagination-Focused</div>
-				<nav class="theme-pagination">
-					<div class="theme-page-btn">Prev</div>
-					<div class="theme-page-btn active">1</div>
-					<div class="theme-page-btn">2</div>
-					<div class="theme-page-btn">Next</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">162. Wizard / Stepper</div>
-				<nav class="theme-wizard">
-					<div class="theme-stepper">
-						<div class="theme-step">1</div>
-						<div class="theme-step-line"></div>
-						<div class="theme-step" style="background: #ddd">2</div>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">163. Form-Centric</div>
-				<nav class="theme-form">
-					<input type="text" placeholder="Username" />
-					<button
-						style="background: #000; color: #fff; width: 100%; margin-top: 5px">
-						Login
-					</button>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">164. Data Entry</div>
-				<nav class="theme-data-entry">
-					<div class="theme-entry-row">
-						<div>
-							<span class="theme-entry-label">ID</span><br /><b>#4401</b>
-						</div>
-						<div>
-							<span class="theme-entry-label">STATUS</span><br /><b>PENDING</b>
+		<div
+			id="theme-dialog"
+			class="theme-dialog-backdrop"
+			role="dialog"
+			aria-modal="true"
+			aria-labelledby="modal-title"
+			hidden>
+			<div class="theme-dialog-frame">
+				<div class="dialog-chrome-bar">
+					<div class="dialog-chrome-left">
+						<div class="dialog-title-row">
+							<span class="card-index" id="modal-index">01</span>
+							<h2 class="dialog-title" id="modal-title">Theme</h2>
+							<span class="shadcn-badge" id="modal-cat">Category</span>
+							<span class="shadcn-badge outline card-font-badge" id="modal-font">Font</span>
 						</div>
 					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">165. Table-Centric</div>
-				<nav class="theme-table" style="display: table !important">
-					<tr>
-						<th>Name</th>
-						<th>Role</th>
-					</tr>
-					<tr>
-						<td>Alice</td>
-						<td>Admin</td>
-					</tr>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">166. Spreadsheet-Style</div>
-				<nav class="theme-spreadsheet">
-					<div class="head"></div>
-					<div class="head">A</div>
-					<div class="head">B</div>
-					<div class="head">C</div>
-					<div class="head">1</div>
-					<div>$140</div>
-					<div>$200</div>
-					<div>$50</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">167. Command-Line Hybrid</div>
-				<nav class="theme-cmd-hybrid">
-					<div>
-						<span class="prompt">user@bca:</span
-						><span style="color: #ce9178">~</span>$ npm start
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">168. Search-First</div>
-				<nav class="theme-search-first">
-					<div class="theme-search-bar">Search documentation...</div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">169. Prompt-Driven UI</div>
-				<nav class="theme-prompt-ui">
-					<div class="input-area">
-						<span class="sparkle">✦</span>
-						<span>Write a Python script to...</span>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">170. Query Builder</div>
-				<nav class="theme-query-builder">
-					<div class="theme-query-row">
-						<span>WHERE</span>
-						<span class="theme-query-chip">status</span>
-						<span>IS</span>
-						<span class="theme-query-chip">active</span>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">171. Filter-First</div>
-				<nav class="theme-filter-first">
-					<div class="theme-filter-bar">
-						<div
-							class="theme-filter-pill"
-							style="border-color: #3b82f6; color: #3b82f6">
-							All Deals
-						</div>
-						<div class="theme-filter-pill">Electronics</div>
-						<div class="theme-filter-pill">Fashion</div>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">172. Faceted Navigation</div>
-				<nav class="theme-faceted">
-					<div class="theme-facet-group">
-						<div class="theme-facet-item">
-							<input type="checkbox" checked /> Nike
-						</div>
-						<div class="theme-facet-item"><input type="checkbox" /> Adidas</div>
-					</div>
-					<div style="font-size: 0.7rem">Showing 24 items...</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">173. Mega Menu (Hover)</div>
-				<nav class="theme-mega-menu">
-					<div class="logo">Products ▾</div>
-					<div class="theme-mega-panel">
-						<div><b>Software</b><br /><small>SaaS</small></div>
-						<div><b>Hardware</b><br /><small>Devices</small></div>
-						<div><b>Services</b><br /><small>Cloud</small></div>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">174. Accordion</div>
-				<nav
-					class="theme-accordion"
-					style="
-						display: block !important;
-						height: auto !important;
-						padding: 0 !important;
-					">
-					<div class="theme-acc-item">Is this responsive? <span>+</span></div>
-					<div class="theme-acc-item" style="border: none">
-						Pricing plans <span>+</span>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">175. Tab-Based</div>
-				<nav class="theme-tabs">
-					<div class="theme-tab-nav">
-						<div class="theme-tab-item active">Overview</div>
-						<div class="theme-tab-item">Settings</div>
-						<div class="theme-tab-item">Logs</div>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">176. Drawer Navigation</div>
-				<nav class="theme-drawer" style="padding: 0 !important">
-					<div class="theme-drawer-panel">
-						<div style="font-weight: 900; margin-bottom: 10px">Menu</div>
-						<div style="font-size: 0.7rem; margin-bottom: 5px">Home</div>
-						<div style="font-size: 0.7rem">Profile</div>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">177. Bottom Navigation</div>
-				<nav class="theme-bottom-nav">
-					<div class="theme-nav-icon" style="color: #3b82f6">
-						🏠<span>Home</span>
-					</div>
-					<div class="theme-nav-icon">🔍<span>Search</span></div>
-					<div class="theme-nav-icon">👤<span>Profile</span></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">178. Floating Action Button</div>
-				<nav class="theme-fab-layout">
-					<div class="logo">App_UI</div>
-					<div class="theme-fab">+</div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">179. Gesture Navigation</div>
-				<nav class="theme-gesture-nav">
-					<div class="logo">Mobile_OS</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">180. Scroll-Snap UI</div>
-				<nav class="theme-scroll-snap">
-					<div class="theme-snap-page" style="background: #6366f1; color: #fff">
-						PAGE 1
-					</div>
-					<div class="theme-snap-page" style="background: #ec4899; color: #fff">
-						PAGE 2
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">181. Snap Layout</div>
-				<nav class="theme-snap-layout">
-					<div style="grid-column: span 2"></div>
-					<div></div>
-					<div></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">182. Adaptive Layout</div>
-				<nav class="theme-adaptive-layout">
-					<div class="content">
-						<div style="background: #eee; flex: 1; height: 20px"></div>
-						<div style="background: #3b82f6; flex: 2; height: 20px"></div>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">183. Foldable-Screen</div>
-				<nav class="theme-foldable">
-					<div style="padding: 10px">Side A</div>
-					<div class="theme-hinge"></div>
-					<div style="padding: 10px">Side B</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">184. Multi-Window</div>
-				<nav class="theme-multi-win">
-					<div class="theme-win" style="top: 10px; left: 10px; z-index: 2">
-						Win_01
-					</div>
-					<div
-						class="theme-win"
-						style="top: 30px; left: 40px; z-index: 1; opacity: 0.5">
-						Win_02
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">185. Context Menu</div>
-				<nav class="theme-context-ui" style="position: relative">
-					<div class="logo">Right Click Me</div>
-					<div class="theme-menu-pop">
-						<div>Edit</div>
-						<div style="border-top: 1px solid #eee">Delete</div>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">186. Hover-Reveal</div>
-				<nav class="theme-hover-reveal">
-					<div class="logo">Mystery Item</div>
-					<div class="theme-reveal-content">✨ Hidden Specs</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">187. Peek-and-Pop</div>
-				<nav class="theme-peek" style="position: relative">
-					<div class="logo">Email_Subject</div>
-					<div class="theme-pop-preview">Full Preview...</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">188. Progressive Loading</div>
-				<nav
-					class="theme-prog-load"
-					style="display: block !important; padding: 15px !important">
-					<div
-						class="theme-shimmer"
-						style="width: 40%; margin-bottom: 10px"></div>
-					<div class="theme-shimmer" style="width: 90%"></div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">189. Shimmer Loading</div>
-				<nav class="theme-shimmer-ui" style="gap: 15px !important">
-					<div class="theme-skeleton-avatar"></div>
-					<div style="flex: 1">
-						<div class="theme-skeleton-line" style="width: 70%"></div>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">190. State-Based UI</div>
-				<nav class="theme-state-ui">
-					<div class="logo">Payment Successful</div>
-					<div style="color: #10b981">✔</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">191. Empty-State UI</div>
-				<nav class="theme-empty-state">
-					<div><span class="theme-empty-icon">📁</span>No files found</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">192. Onboarding-First</div>
-				<nav class="theme-onboarding">
-					<div class="theme-coach-mark" style="top: 10px; left: 10px"></div>
-					<div class="logo" style="margin-left: 60px">Click here to start</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">193. Gamified UI</div>
-				<nav
-					class="theme-gamified"
-					style="display: block !important; padding: 15px !important">
-					<div class="logo">LVL 24 Explorer</div>
-					<div class="theme-xp-bar"><div class="theme-xp-fill"></div></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">194. Achievement-Based</div>
-				<nav class="theme-achievement">
-					<div class="theme-medal">🏆</div>
-					<div class="logo">Top Contributor</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">195. Reward Loop</div>
-				<nav class="theme-reward" style="position: relative">
-					<div class="theme-confetti"></div>
-					<div class="logo">You earned 50 pts!</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">196. Habit Tracker</div>
-				<nav class="theme-habit">
-					<div class="logo">Coding Streak</div>
-					<div class="theme-streak">
-						<div class="theme-day done"></div>
-						<div class="theme-day done"></div>
-						<div class="theme-day done"></div>
-						<div class="theme-day"></div>
-					</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">197. Calm Technology</div>
-				<nav class="theme-calm">
-					<div class="logo">Focus Mode</div>
-					<div style="font-size: 0.6rem">No notifications</div>
-				</nav>
-			</section>
-			<section>
-				<div class="label">198. Bento 2.0</div>
-				<nav class="theme-bento-v2">
-					<div class="b-box"></div>
-					<div class="b-box"></div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">199. AI Chatbox UI</div>
-				<nav class="theme-ai-chat">
-					<div class="theme-ai-msg">✦ How can I help you today?</div>
-					<div class="theme-ai-input">Message Gemini...</div>
-				</nav>
-			</section>
-
-			<section>
-				<div class="label">200. Bio-Morphal UI</div>
-				<nav class="theme-biomorph">
-					<div class="logo">Organic_01</div>
-					<div class="btn-group">
+					<div class="dialog-chrome-actions">
+						<div class="swatch-row" id="modal-swatches"></div>
 						<button
-							style="
-								background: transparent;
-								border: 1px solid #ccc;
-								border-radius: 30px;
-							">
-							Pulse
+							type="button"
+							id="modal-theme-toggle"
+							class="card-mode-btn"
+							title="Toggle preview Dark / Light mode"
+							aria-label="Toggle modal preview dark or light mode"></button>
+						<a
+							id="modal-visit"
+							class="btn btn-default"
+							href="#"
+							target="_blank"
+							rel="noopener noreferrer"
+							>Visit ↗</a
+						>
+						<button
+							type="button"
+							id="modal-close"
+							class="btn btn-outline btn-icon"
+							title="Close dialog (Esc)"
+							aria-label="Close component dialog">
+							<svg
+								width="15"
+								height="15"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M18 6 6 18" />
+								<path d="m6 6 12 12" />
+							</svg>
 						</button>
 					</div>
-				</nav>
-			</section>
+				</div>
+				<div class="dialog-body-scroll" id="modal-body"></div>
+			</div>
 		</div>
+
+		<div id="toast" class="sonner-toast" role="status" aria-live="polite">
+			<svg
+				width="16"
+				height="16"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2.2"
+				stroke-linecap="round"
+				stroke-linejoin="round">
+				<path d="M20 6 9 17l-5-5" />
+			</svg>
+			<span id="toast-text"></span>
+		</div>
+
+		<script>
+			const THEMES = [
+				// Design Systems (19)
+				{
+					id: "md2",
+					name: "Material Design 2",
+					cat: "Design Systems",
+					cls: "theme-md2",
+					brand: "Material 2",
+					pill: "dp4",
+					copy: "4px corners, multi-layer elevation shadows, and uppercase tracked buttons.",
+					primary: "Continue",
+					secondary: "Learn More",
+					font: "Roboto",
+					fontCss: '"Roboto", sans-serif',
+					note: "4px radius · Elevation shadows · Roboto",
+					swatches: ["#6200EE", "#03DAC6", "#FFFFFF", "#212121"],
+					darkSwatches: ["#BB86FC", "#03DAC6", "#1E1E1E", "#FFFFFF"],
+					url: "https://m2.material.io/",
+					linkLabel: "m2.material.io",
+				},
+				{
+					id: "md3",
+					name: "Material Design 3",
+					cat: "Design Systems",
+					cls: "theme-md3",
+					brand: "Material You",
+					pill: "Tonal",
+					copy: "Dynamic tonal palettes, soft surface containers, and full-pill action buttons.",
+					primary: "Get Started",
+					secondary: "Explore",
+					font: "Roboto",
+					fontCss: '"Roboto", sans-serif',
+					note: "Tonal containers · Pill buttons · Expressive",
+					swatches: ["#6750A4", "#EADDFF", "#F3EDF7", "#1D1B20"],
+					darkSwatches: ["#D0BCFF", "#4F378B", "#211F26", "#E6E0E9"],
+					url: "https://m3.material.io/",
+					linkLabel: "m3.material.io",
+				},
+				{
+					id: "fluent2",
+					name: "Fluent Design 2",
+					cat: "Design Systems",
+					cls: "theme-fluent2",
+					brand: "Windows 11",
+					pill: "Mica",
+					copy: "Layered acrylic surfaces, subtle 1px strokes, and calm Microsoft Fluent blue.",
+					primary: "Apply",
+					secondary: "Cancel",
+					font: "Segoe UI",
+					fontCss: '"Segoe UI Variable", "Segoe UI", sans-serif',
+					note: "Acrylic translucency · 1px stroke · Fluent Blue",
+					swatches: ["#0F6CBD", "#EBF3FC", "#FFFFFF", "#242424"],
+					darkSwatches: ["#115EA3", "#0F2744", "#292929", "#FFFFFF"],
+					url: "https://fluent2.microsoft.design/",
+					linkLabel: "fluent2.microsoft.design",
+				},
+				{
+					id: "apple-hig",
+					name: "Apple HIG (macOS / iOS)",
+					cat: "Design Systems",
+					cls: "theme-apple-hig",
+					brand: "Apple HIG",
+					pill: "Vibrancy",
+					copy: "Translucent blurred materials, continuous squircle corners, and SF clarity.",
+					primary: "Continue",
+					secondary: "Settings",
+					font: "SF Pro",
+					fontCss:
+						'-apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif',
+					note: "Frosted blur · System Blue · 16px squircle",
+					swatches: ["#007AFF", "#FFFFFF", "#F2F2F7", "#1D1D1F"],
+					darkSwatches: ["#0A84FF", "#2C2C2E", "#242426", "#F5F5F7"],
+					url: "https://developer.apple.com/design/human-interface-guidelines/",
+					linkLabel: "developer.apple.com",
+				},
+				{
+					id: "carbon",
+					name: "IBM Carbon",
+					cat: "Design Systems",
+					cls: "theme-carbon",
+					brand: "IBM Carbon",
+					pill: "v11",
+					copy: "Precision 0px industrial edges, high-contrast grays, and enterprise grid discipline.",
+					primary: "Deploy Build",
+					secondary: "Docs",
+					font: "IBM Plex Sans · Mono",
+					fontCss: '"IBM Plex Sans", sans-serif',
+					note: "0px corners · IBM Blue #0F62FE · High density",
+					swatches: ["#0F62FE", "#EDF5FF", "#FFFFFF", "#161616"],
+					darkSwatches: ["#0F62FE", "#262626", "#161616", "#F4F4F4"],
+					url: "https://www.carbondesignsystem.com/",
+					linkLabel: "carbondesignsystem.com",
+				},
+				{
+					id: "primer",
+					name: "GitHub Primer",
+					cat: "Design Systems",
+					cls: "theme-primer",
+					brand: "GitHub Primer",
+					pill: "Open",
+					copy: "Developer-native dark canvas, 6px crisp borders, and unmistakable merge green.",
+					primary: "New Pull Request",
+					secondary: "Watch",
+					font: "Mona Sans",
+					fontCss: '"Mona Sans", -apple-system, sans-serif',
+					note: "6px radius · GitHub canvas · Merge green",
+					swatches: ["#1F883D", "#0969DA", "#FFFFFF", "#1F2328"],
+					darkSwatches: ["#238636", "#58A6FF", "#0D1117", "#E6EDF3"],
+					url: "https://primer.style/",
+					linkLabel: "primer.style",
+				},
+				{
+					id: "polaris",
+					name: "Shopify Polaris",
+					cat: "Design Systems",
+					cls: "theme-polaris",
+					brand: "Shopify Admin",
+					pill: "Published",
+					copy: "Clean merchant cards, tactile inset shadows, and clear commerce hierarchy.",
+					primary: "Save Product",
+					secondary: "Preview",
+					font: "Inter",
+					fontCss: '"Inter", sans-serif',
+					note: "Merchant cards · Subtle inset shadow · Crisp gray",
+					swatches: ["#303030", "#CDFEE1", "#FFFFFF", "#303030"],
+					darkSwatches: ["#29845A", "#0C5132", "#1A1A1A", "#E3E3E3"],
+					url: "https://shopify.dev/docs/api/polaris",
+					linkLabel: "shopify.dev/polaris",
+				},
+				{
+					id: "atlassian",
+					name: "Atlassian Design",
+					cat: "Design Systems",
+					cls: "theme-atlassian",
+					brand: "Jira Cloud",
+					pill: "IN PROGRESS",
+					copy: "3px compact corners, status lozenges, and cobalt enterprise focus states.",
+					primary: "Create Issue",
+					secondary: "Board",
+					font: "DM Sans",
+					fontCss: '"DM Sans", sans-serif',
+					note: "3px radius · Cobalt blue · Status lozenges",
+					swatches: ["#0C66E4", "#E9F2FF", "#FFFFFF", "#172B4D"],
+					darkSwatches: ["#579DFF", "#1C2B41", "#1D2125", "#B6C2CF"],
+					url: "https://atlassian.design/",
+					linkLabel: "atlassian.design",
+				},
+				{
+					id: "salesforce",
+					name: "Salesforce Lightning",
+					cat: "Design Systems",
+					cls: "theme-salesforce",
+					brand: "Lightning UI",
+					pill: "Enterprise",
+					copy: "Structured CRM cards with top accent rule and high-legibility form controls.",
+					primary: "New Lead",
+					secondary: "Filter",
+					font: "Lato",
+					fontCss: '"Lato", Arial, sans-serif',
+					note: "SLDS cloud blue · Top accent rule · CRM cards",
+					swatches: ["#0176D3", "#EEF4FF", "#FFFFFF", "#181818"],
+					darkSwatches: ["#57A3FD", "#1B2C45", "#161E29", "#F3F3F3"],
+					url: "https://www.lightningdesignsystem.com/2e1ef8501",
+					linkLabel: "lightningdesignsystem.com",
+				},
+				{
+					id: "ant",
+					name: "Ant Design",
+					cat: "Design Systems",
+					cls: "theme-ant",
+					brand: "Ant Design 5",
+					pill: "v5 Token",
+					copy: "Daybreak blue accents, clean 6px rounded controls, and airy enterprise spacing.",
+					primary: "Submit",
+					secondary: "Reset",
+					font: "Noto Sans",
+					fontCss:
+						'"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+					note: "6px radius · Daybreak blue · Design tokens",
+					swatches: ["#1677FF", "#E6F4FF", "#FFFFFF", "#141414"],
+					darkSwatches: ["#1668DC", "#111D2C", "#141414", "#E6E6E6"],
+					url: "https://ant.design/",
+					linkLabel: "ant.design",
+				},
+				{
+					id: "govuk",
+					name: "GOV.UK Design System",
+					cat: "Design Systems",
+					cls: "theme-govuk",
+					brand: "GOV.UK",
+					pill: "BETA",
+					copy: "Accessibility-first contrast, zero decoration, yellow focus bars, and green CTAs.",
+					primary: "Start now",
+					secondary: "Back",
+					font: "Arial / Transport",
+					fontCss: "Arial, Helvetica, sans-serif",
+					note: "AAA contrast · 0px sharp · Accessible CTA",
+					swatches: ["#00703C", "#1D70B8", "#FFDD00", "#FFFFFF"],
+					darkSwatches: ["#008247", "#5694CA", "#FFDD00", "#121417"],
+					url: "https://design-system.service.gov.uk/",
+					linkLabel: "design-system.service.gov.uk",
+				},
+				{
+					id: "spectrum",
+					name: "Adobe Spectrum",
+					cat: "Design Systems",
+					cls: "theme-spectrum",
+					brand: "Adobe Spectrum",
+					pill: "v2",
+					copy: "Creative suite neutral panels paired with crisp pill buttons and blue focus.",
+					primary: "Export Layer",
+					secondary: "Cancel",
+					font: "Source Sans 3",
+					fontCss: '"Source Sans 3", sans-serif',
+					note: "Neutral creative suite · Pill CTAs · Blue #0265DC",
+					swatches: ["#0265DC", "#F8F8F8", "#E6E6E6", "#222222"],
+					darkSwatches: ["#0265DC", "#1D1D1D", "#393939", "#EBEBEB"],
+					url: "https://spectrum.adobe.com/",
+					linkLabel: "spectrum.adobe.com",
+				},
+				{
+					id: "baseweb",
+					name: "Uber Base Web",
+					cat: "Design Systems",
+					cls: "theme-baseweb",
+					brand: "Uber Base",
+					pill: "System",
+					copy: "Stark monochrome black-and-white geometry with sharp 0px action buttons.",
+					primary: "Request Ride",
+					secondary: "Schedule",
+					font: "DM Sans",
+					fontCss: '"DM Sans", sans-serif',
+					note: "Stark monochrome · 0px edges · High contrast",
+					swatches: ["#000000", "#FFFFFF", "#EEEEEE", "#000000"],
+					darkSwatches: ["#FFFFFF", "#141414", "#292929", "#FFFFFF"],
+					url: "https://baseweb.design/",
+					linkLabel: "baseweb.design",
+				},
+				{
+					id: "protocol",
+					name: "Mozilla Protocol",
+					cat: "Design Systems",
+					cls: "theme-protocol",
+					brand: "Mozilla",
+					pill: "Open Web",
+					copy: "Bold ink outlines, hard blue accent shadows, and unapologetic editorial pop.",
+					primary: "Download",
+					secondary: "Manifesto",
+					font: "Zilla Slab · Inter",
+					fontCss: '"Zilla Slab", "Inter", serif',
+					note: "Bold 2px frame · Hard #0060DF offset",
+					swatches: ["#0060DF", "#FFEA80", "#FFFFFF", "#000000"],
+					darkSwatches: ["#0090ED", "#FFEA80", "#15141A", "#FFFFFF"],
+					url: "https://protocol.mozilla.org/",
+					linkLabel: "protocol.mozilla.org",
+				},
+				{
+					id: "porsche",
+					name: "Porsche Design System",
+					cat: "Design Systems",
+					cls: "theme-porsche",
+					brand: "PORSCHE",
+					pill: "911 GT3",
+					copy: "Precision automotive UI with stark contrast, subtle borders, and racing red.",
+					primary: "Configure",
+					secondary: "Specs",
+					font: "Exo 2",
+					fontCss: '"Exo 2", sans-serif',
+					note: "Automotive precision · Racing red · Minimalist",
+					swatches: ["#D5001C", "#FFFFFF", "#EEEFF2", "#0E0E12"],
+					darkSwatches: ["#D5001C", "#0E0E12", "#212225", "#FBFCFF"],
+					url: "https://designsystem.porsche.com/v4/",
+					linkLabel: "designsystem.porsche.com",
+				},
+				{
+					id: "nordhealth",
+					name: "Nordhealth Design",
+					cat: "Design Systems",
+					cls: "theme-nordhealth",
+					brand: "Nordhealth",
+					pill: "Healthy",
+					copy: "Clinical Nordic clarity with soft cool neutrals, calm emerald status, and blue.",
+					primary: "Save Record",
+					secondary: "Print",
+					font: "Plus Jakarta Sans",
+					fontCss: '"Plus Jakarta Sans", sans-serif',
+					note: "Nordic clinical clarity · Calm blues & greens",
+					swatches: ["#3559C7", "#1A7F4B", "#F6F8FA", "#191A1D"],
+					darkSwatches: ["#4C72EA", "#34C77B", "#141920", "#F1F5F9"],
+					url: "https://nordhealth.design/",
+					linkLabel: "nordhealth.design",
+				},
+				{
+					id: "pajamas",
+					name: "GitLab Pajamas",
+					cat: "Design Systems",
+					cls: "theme-pajamas",
+					brand: "GitLab UI",
+					pill: "Pipeline",
+					copy: "DevSecOps workspace clarity with structured borders, amber warnings, and blue CTAs.",
+					primary: "Merge",
+					secondary: "View Diff",
+					font: "Noto Sans",
+					fontCss: '"Noto Sans", sans-serif',
+					note: "DevSecOps cards · 4px crisp borders · Pajamas blue",
+					swatches: ["#1F75CB", "#FDF1DD", "#FFFFFF", "#303030"],
+					darkSwatches: ["#428FDC", "#3E2912", "#18171C", "#ECECEF"],
+					url: "https://design.gitlab.com/",
+					linkLabel: "design.gitlab.com",
+				},
+				{
+					id: "patternfly",
+					name: "Red Hat PatternFly",
+					cat: "Design Systems",
+					cls: "theme-patternfly",
+					brand: "Red Hat UI",
+					pill: "Cluster OK",
+					copy: "Enterprise cloud infrastructure panels with iconic Red Hat crimson accent stripe.",
+					primary: "Launch Pod",
+					secondary: "YAML",
+					font: "Red Hat Display",
+					fontCss: '"Red Hat Display", "Red Hat Text", sans-serif',
+					note: "Red Hat stripe · Enterprise cloud console",
+					swatches: ["#EE0000", "#0066CC", "#FFFFFF", "#151515"],
+					darkSwatches: ["#EE0000", "#73BCF7", "#1B1D21", "#F0F0F0"],
+					url: "https://www.patternfly.org/",
+					linkLabel: "patternfly.org",
+				},
+				{
+					id: "acorn",
+					name: "Firefox Acorn",
+					cat: "Design Systems",
+					cls: "theme-acorn",
+					brand: "Firefox",
+					pill: "Privacy",
+					copy: "Browser-native surfaces energized by Firefox blue and bright electric cyan CTAs.",
+					primary: "Protect Tab",
+					secondary: "Settings",
+					font: "Plus Jakarta Sans",
+					fontCss: '"Plus Jakarta Sans", sans-serif',
+					note: "Firefox slate · Cyan & blue CTAs",
+					swatches: ["#0060DF", "#F0F0F4", "#FBFBFE", "#15141A"],
+					darkSwatches: ["#00DDFF", "#2B2A33", "#42414D", "#FBFBFE"],
+					url: "https://acorn.firefox.com/latest",
+					linkLabel: "acorn.firefox.com",
+				},
+
+				// SaaS & Product (17)
+				{
+					id: "linear",
+					name: "Linear",
+					cat: "SaaS & Product",
+					cls: "theme-linear",
+					brand: "Linear",
+					pill: "LIN-248",
+					copy: "Refined obsidian/ivory canvas with subtle top radial glow and hairline borders.",
+					primary: "New Cycle",
+					secondary: "⌘K",
+					font: "Inter",
+					fontCss: '"Inter", sans-serif',
+					note: "Linear Light/Dark · Indigo glow · 1px borders",
+					swatches: ["#5E6AD2", "#FBFBFC", "#EEF0FF", "#18191B"],
+					darkSwatches: ["#5E6AD2", "#08090A", "#9EA6FF", "#F7F8F8"],
+					url: "https://linear.app/",
+					linkLabel: "linear.app",
+				},
+				{
+					id: "geist",
+					name: "Vercel Geist",
+					cat: "SaaS & Product",
+					cls: "theme-geist",
+					brand: "▲ Vercel Geist",
+					pill: "PROD",
+					copy: "High-contrast pure black & white surfaces paired with Geist Mono status chips.",
+					primary: "Deploy",
+					secondary: "Inspect Logs",
+					font: "Geist · Geist Mono",
+					fontCss: '"Geist", sans-serif',
+					note: "Pure #000/#FFF contrast · 1px hairlines",
+					swatches: ["#171717", "#FFFFFF", "#EBEBEB", "#171717"],
+					darkSwatches: ["#000000", "#FFFFFF", "#333333", "#A1A1A1"],
+					url: "https://vercel.com/geist/introduction",
+					linkLabel: "vercel.com/geist",
+				},
+				{
+					id: "stripe",
+					name: "Stripe Fintech",
+					cat: "SaaS & Product",
+					cls: "theme-stripe",
+					brand: "stripe",
+					pill: "API v2",
+					copy: "Slate navy ink, signature blurple pills, and layered elevation shadows.",
+					primary: "Start Checkout",
+					secondary: "Read Docs →",
+					font: "Plus Jakarta Sans",
+					fontCss: '"Plus Jakarta Sans", sans-serif',
+					note: "Blurple #635BFF · Slate #0A2540 · Soft depth",
+					swatches: ["#635BFF", "#0A2540", "#00D4B6", "#FFFFFF"],
+					darkSwatches: ["#7A73FF", "#0A2540", "#00D4B6", "#FFFFFF"],
+					url: "https://stripe.com/in",
+					linkLabel: "stripe.com",
+				},
+				{
+					id: "shadcn",
+					name: "shadcn/ui (New York)",
+					cat: "SaaS & Product",
+					cls: "theme-shadcn",
+					brand: "shadcn/ui",
+					pill: "zinc",
+					copy: "Minimal border-driven surfaces, subtle zinc muted badges, and crisp actions.",
+					primary: "Create Project",
+					secondary: "Cancel",
+					font: "Geist",
+					fontCss: '"Geist", "Inter", sans-serif',
+					note: "Zinc border-first · 6px radius · Neutral contrast",
+					swatches: ["#18181B", "#F4F4F5", "#E4E4E7", "#FFFFFF"],
+					darkSwatches: ["#FAFAFA", "#09090B", "#27272A", "#18181B"],
+					url: "https://ui.shadcn.com/create",
+					linkLabel: "ui.shadcn.com",
+				},
+				{
+					id: "raycast",
+					name: "Raycast Productivity",
+					cat: "SaaS & Product",
+					cls: "theme-raycast",
+					brand: "Raycast",
+					pill: "⌘ Space",
+					copy: "Frosted launcher aesthetic with vibrant coral highlights and keycap badges.",
+					primary: "Run Command",
+					secondary: "Extensions",
+					font: "Inter · Geist Mono",
+					fontCss: '"Inter", sans-serif',
+					note: "Launcher UI · Coral #FF6363 · Keycaps",
+					swatches: ["#FF6363", "#F4F4F5", "#E4E4E7", "#18181B"],
+					darkSwatches: ["#FF6363", "#18181B", "#141416", "#D4D4D8"],
+					url: "https://www.raycast.com/",
+					linkLabel: "raycast.com",
+				},
+				{
+					id: "supabase",
+					name: "Supabase",
+					cat: "SaaS & Product",
+					cls: "theme-supabase",
+					brand: "supabase",
+					pill: "Postgres",
+					copy: "Matte surfaces with signature emerald accents and crisp database-native framing.",
+					primary: "New Query",
+					secondary: "API Keys",
+					font: "Plus Jakarta Sans",
+					fontCss: '"Plus Jakarta Sans", sans-serif',
+					note: "Charcoal/Ivory · Emerald #3ECF8E · Dev-first",
+					swatches: ["#3ECF8E", "#E7FBF1", "#FCFCFC", "#171717"],
+					darkSwatches: ["#3ECF8E", "#171717", "#2E2E2E", "#EDEDED"],
+					url: "https://supabase.com/",
+					linkLabel: "supabase.com",
+				},
+				{
+					id: "notion",
+					name: "Notion Paper",
+					cat: "SaaS & Product",
+					cls: "theme-notion",
+					brand: "Notion",
+					pill: "Workspace",
+					copy: "Calm paper-white or warm charcoal reading surfaces with minimal framing.",
+					primary: "Share Page",
+					secondary: "Templates",
+					font: "System Sans",
+					fontCss: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+					note: "Warm ink #37352F · Minimalist workspace",
+					swatches: ["#2383E2", "#FFFFFF", "#F7F6F3", "#37352F"],
+					darkSwatches: ["#2383E2", "#191919", "#2F2F2F", "#E6E5E3"],
+					url: "https://www.notion.com/",
+					linkLabel: "notion.com",
+				},
+				{
+					id: "mui",
+					name: "MUI (Material UI)",
+					cat: "SaaS & Product",
+					cls: "theme-mui",
+					brand: "MUI Core",
+					pill: "v6+",
+					copy: "Crisp developer documentation theme paired with vivid electric blue CTAs.",
+					primary: "Install MUI",
+					secondary: "Components",
+					font: "IBM Plex Sans · Jakarta",
+					fontCss: '"IBM Plex Sans", sans-serif',
+					note: "Deep slate / Clean white · Electric blue #007FFF",
+					swatches: ["#007FFF", "#FFFFFF", "#EBF5FF", "#1C2025"],
+					darkSwatches: ["#007FFF", "#0F1924", "#1F3348", "#66B2FF"],
+					url: "https://mui.com/material-ui/",
+					linkLabel: "mui.com",
+				},
+				{
+					id: "radix",
+					name: "Radix Themes",
+					cat: "SaaS & Product",
+					cls: "theme-radix",
+					brand: "Radix UI",
+					pill: "12-step",
+					copy: "Mathematically calibrated 12-step gray and indigo scales for crisp interfaces.",
+					primary: "Publish",
+					secondary: "Customize",
+					font: "Inter",
+					fontCss: '"Inter", sans-serif',
+					note: "Stepped neutral scales · Crisp 6px controls",
+					swatches: ["#3E63DD", "#FFFFFF", "#EDF2FE", "#1C2024"],
+					darkSwatches: ["#3E63DD", "#111113", "#2B2C30", "#EEEEF0"],
+					url: "https://www.radix-ui.com/themes/playground",
+					linkLabel: "radix-ui.com",
+				},
+				{
+					id: "mantine",
+					name: "Mantine UI",
+					cat: "SaaS & Product",
+					cls: "theme-mantine",
+					brand: "Mantine",
+					pill: "Hooks + UI",
+					copy: "Approachable open-source React aesthetic with clean blues and balanced padding.",
+					primary: "Open Modal",
+					secondary: "Theme",
+					font: "Outfit · Inter",
+					fontCss: '"Outfit", "Inter", sans-serif',
+					note: "Open-color blue · 8px clean cards",
+					swatches: ["#228BE6", "#E7F5FF", "#FFFFFF", "#212529"],
+					darkSwatches: ["#228BE6", "#242424", "#1E3A5F", "#C9C9C9"],
+					url: "https://mantine.dev/",
+					linkLabel: "mantine.dev",
+				},
+				{
+					id: "resend",
+					name: "Resend",
+					cat: "SaaS & Product",
+					cls: "theme-resend",
+					brand: "Resend",
+					pill: "200 OK",
+					copy: "Minimalist developer email aesthetic with emerald status badges and pill CTAs.",
+					primary: "Send Email",
+					secondary: "View API",
+					font: "Geist · Geist Mono",
+					fontCss: '"Geist", sans-serif',
+					note: "Minimal B&W · Emerald 200 OK · Pill buttons",
+					swatches: ["#000000", "#059669", "#FAFAFA", "#111111"],
+					darkSwatches: ["#000000", "#34D399", "#242424", "#FFFFFF"],
+					url: "https://resend.com/",
+					linkLabel: "resend.com",
+				},
+				{
+					id: "posthog",
+					name: "PostHog",
+					cat: "SaaS & Product",
+					cls: "theme-posthog",
+					brand: "PostHog",
+					pill: "Analytics",
+					copy: "Warm cream or dark charcoal surfaces with tactile 3D orange buttons.",
+					primary: "Track Event",
+					secondary: "Insights",
+					font: "IBM Plex · Source Code",
+					fontCss: '"IBM Plex Sans", sans-serif',
+					note: "Warm cream/dark · Tactile orange #F54E00",
+					swatches: ["#F54E00", "#F3F4EF", "#1D1F27", "#D0D1C9"],
+					darkSwatches: ["#F54E00", "#151515", "#3A2318", "#EEEFE9"],
+					url: "https://posthog.com/",
+					linkLabel: "posthog.com",
+				},
+				{
+					id: "figma",
+					name: "Figma Canvas UI",
+					cat: "SaaS & Product",
+					cls: "theme-figma",
+					brand: "Figma",
+					pill: "Multiplayer",
+					copy: "Precision toolbars anchored by signature #0D99FF vector selection blue.",
+					primary: "Share File",
+					secondary: "Inspect",
+					font: "Inter",
+					fontCss: '"Inter", sans-serif',
+					note: "Canvas UI3 · Selection blue #0D99FF",
+					swatches: ["#0D99FF", "#FFFFFF", "#E5F4FF", "#1E1E1E"],
+					darkSwatches: ["#0D99FF", "#2C2C2C", "#383838", "#FFFFFF"],
+					url: "https://www.figma.com/",
+					linkLabel: "figma.com",
+				},
+				{
+					id: "framer",
+					name: "Framer",
+					cat: "SaaS & Product",
+					cls: "theme-framer",
+					brand: "Framer",
+					pill: "Publish",
+					copy: "High-gloss marketing canvas with electric cyan-blue radial spotlights.",
+					primary: "Publish Site",
+					secondary: "Remix",
+					font: "DM Sans",
+					fontCss: '"DM Sans", sans-serif',
+					note: "Framer canvas · Electric #0099FF glow",
+					swatches: ["#0099FF", "#FFFFFF", "#EBF6FF", "#111111"],
+					darkSwatches: ["#0099FF", "#050505", "#4DB8FF", "#FFFFFF"],
+					url: "https://www.framer.com/",
+					linkLabel: "framer.com",
+				},
+				{
+					id: "calcom",
+					name: "Cal.com Minimal",
+					cat: "SaaS & Product",
+					cls: "theme-calcom",
+					brand: "Cal.com",
+					pill: "30 min",
+					copy: "Open-source scheduling aesthetic: crisp hairline borders and monochrome actions.",
+					primary: "Confirm Slot",
+					secondary: "Reschedule",
+					font: "Cal Sans · Inter",
+					fontCss: '"Cal Sans", "Inter", sans-serif',
+					note: "Monochrome crisp borders · Minimalist SaaS",
+					swatches: ["#111827", "#FFFFFF", "#E5E7EB", "#F3F4F6"],
+					darkSwatches: ["#FAFAFA", "#111111", "#262626", "#F4F4F5"],
+					url: "https://cal.com/",
+					linkLabel: "cal.com",
+				},
+				{
+					id: "clerk",
+					name: "Clerk Auth UI",
+					cat: "SaaS & Product",
+					cls: "theme-clerk",
+					brand: "Clerk",
+					pill: "Passkey",
+					copy: "Elevated authentication cards with glossy electric-violet primary actions.",
+					primary: "Continue",
+					secondary: "Sign in with SSO",
+					font: "Plus Jakarta Sans",
+					fontCss: '"Plus Jakarta Sans", sans-serif',
+					note: "Elevated card · Glossy violet #6C47FF",
+					swatches: ["#6C47FF", "#FFFFFF", "#F1EDFF", "#131316"],
+					darkSwatches: ["#7C5AFF", "#131316", "#261F47", "#FFFFFF"],
+					url: "https://clerk.com/",
+					linkLabel: "clerk.com",
+				},
+				{
+					id: "discord",
+					name: "Discord",
+					cat: "SaaS & Product",
+					cls: "theme-discord",
+					brand: "Discord",
+					pill: "Online",
+					copy: "Community chat panels paired with iconic #5865F2 Blurple and status green.",
+					primary: "Join Voice",
+					secondary: "Invite",
+					font: "Noto Sans",
+					fontCss: '"Noto Sans", sans-serif',
+					note: "Discord Light/Ash · Blurple #5865F2",
+					swatches: ["#5865F2", "#FFFFFF", "#E3E5E8", "#060607"],
+					darkSwatches: ["#5865F2", "#313338", "#23A55A", "#F2F3F5"],
+					url: "https://discord.com/",
+					linkLabel: "discord.com",
+				},
+
+				// CSS Frameworks (12)
+				{
+					id: "tailwind",
+					name: "Tailwind CSS",
+					cat: "CSS Frameworks",
+					cls: "theme-tailwind",
+					brand: "tailwindcss",
+					pill: "v4 Utility",
+					copy: "Clean slate surfaces accented with signature sky-cyan rings and highlights.",
+					primary: "Get Started",
+					secondary: "Playground",
+					font: "Inter · Fira Code",
+					fontCss: '"Inter", sans-serif',
+					note: "Slate · Sky #38BDF8 · Utility aesthetic",
+					swatches: ["#0EA5E9", "#E0F2FE", "#FFFFFF", "#0F172A"],
+					darkSwatches: ["#0EA5E9", "#38BDF8", "#0F172A", "#1E293B"],
+					url: "https://tailwindcss.com/",
+					linkLabel: "tailwindcss.com",
+				},
+				{
+					id: "daisyui",
+					name: "DaisyUI (Cupcake / Synth)",
+					cat: "CSS Frameworks",
+					cls: "theme-daisyui",
+					brand: "daisyUI",
+					pill: "themed",
+					copy: "Semantic theme switching: pastel Cupcake light and neon Synthwave dark.",
+					primary: "Switch Theme",
+					secondary: "Preview",
+					font: "Outfit · Noto Sans",
+					fontCss: '"Outfit", "Noto Sans", sans-serif',
+					note: "Cupcake light · Synthwave dark · Pills",
+					swatches: ["#65C3C8", "#EF9FBC", "#FAF7F5", "#291334"],
+					darkSwatches: ["#1A103D", "#E779C1", "#58C7F3", "#F3CC30"],
+					url: "https://daisyui.com/docs/themes/",
+					linkLabel: "daisyui.com",
+				},
+				{
+					id: "bootstrap",
+					name: "Bootstrap 5",
+					cat: "CSS Frameworks",
+					cls: "theme-bootstrap",
+					brand: "Bootstrap",
+					pill: "v5.3",
+					copy: "Classic clean 6px rounded components with native v5.3 color-mode support.",
+					primary: "Primary Action",
+					secondary: "Secondary",
+					font: "Geist · System UI",
+					fontCss: '"Geist", system-ui, -apple-system, "Segoe UI", sans-serif',
+					note: "Classic 6px utility · Bootstrap Blue #0D6EFD",
+					swatches: ["#0D6EFD", "#6C757D", "#CFE2FF", "#FFFFFF"],
+					darkSwatches: ["#0D6EFD", "#212529", "#031633", "#DEE2E6"],
+					url: "https://getbootstrap.com/",
+					linkLabel: "getbootstrap.com",
+				},
+				{
+					id: "bulma",
+					name: "Bulma CSS",
+					cat: "CSS Frameworks",
+					cls: "theme-bulma",
+					brand: "BULMA",
+					pill: "Flexbox",
+					copy: "Airy card shadows, clean neutral surfaces, and signature turquoise pills.",
+					primary: "Sign Up",
+					secondary: "Docs",
+					font: "Nunito",
+					fontCss: '"Nunito", sans-serif',
+					note: "Turquoise #00D1B2 · Rounded pills · v1 dark/light",
+					swatches: ["#00D1B2", "#EBFFFC", "#FFFFFF", "#363636"],
+					darkSwatches: ["#00D1B2", "#14161A", "#0A2E28", "#F5F5F5"],
+					url: "https://bulma.io/",
+					linkLabel: "bulma.io",
+				},
+				{
+					id: "picocss",
+					name: "Pico CSS",
+					cat: "CSS Frameworks",
+					cls: "theme-picocss",
+					brand: "Pico.css",
+					pill: "Classless",
+					copy: "Minimal semantic HTML styling with automatic slate dark & light modes.",
+					primary: "Submit",
+					secondary: "Cancel",
+					font: "System UI",
+					fontCss: 'system-ui, -apple-system, "Segoe UI", sans-serif',
+					note: "Classless semantic HTML · Slate #0172AD",
+					swatches: ["#0172AD", "#FFFFFF", "#E6F2FA", "#2D3138"],
+					darkSwatches: ["#0172AD", "#13171F", "#202632", "#C2C7D0"],
+					url: "https://picocss.com/",
+					linkLabel: "picocss.com",
+				},
+				{
+					id: "skeleton",
+					name: "Skeleton UI",
+					cat: "CSS Frameworks",
+					cls: "theme-skeleton",
+					brand: "Skeleton",
+					pill: "Svelte + TW",
+					copy: "Adaptive Tailwind design system pairing sky blue and indigo pill CTAs.",
+					primary: "Next Step",
+					secondary: "Theme",
+					font: "Space Grotesk",
+					fontCss: '"Space Grotesk", sans-serif',
+					note: "Adaptive tokens · Pill CTAs · Sky & Indigo",
+					swatches: ["#0EA5E9", "#4F46E5", "#F4F6F9", "#15171F"],
+					darkSwatches: ["#0EA5E9", "#4F46E5", "#15171F", "#F5F5F7"],
+					url: "https://www.skeleton.dev/",
+					linkLabel: "skeleton.dev",
+				},
+				{
+					id: "heroui",
+					name: "HeroUI (NextUI)",
+					cat: "CSS Frameworks",
+					cls: "theme-heroui",
+					brand: "HeroUI",
+					pill: "Motion",
+					copy: "Smooth 14px squircle cards with luminous blue shadow glow and violet pills.",
+					primary: "Get Started",
+					secondary: "Star",
+					font: "Inter",
+					fontCss: '"Inter", sans-serif',
+					note: "Luminous #006FEE glow · 14px squircle",
+					swatches: ["#006FEE", "#E6F1FE", "#FFFFFF", "#11181C"],
+					darkSwatches: ["#006FEE", "#18181B", "#7828C8", "#ECEDEE"],
+					url: "https://heroui.com/",
+					linkLabel: "heroui.com",
+				},
+				{
+					id: "flowbite",
+					name: "Flowbite",
+					cat: "CSS Frameworks",
+					cls: "theme-flowbite",
+					brand: "Flowbite",
+					pill: "Tailwind",
+					copy: "Structured Tailwind UI blocks with royal blue CTAs and clean gray borders.",
+					primary: "Read more",
+					secondary: "Docs",
+					font: "Inter",
+					fontCss: '"Inter", sans-serif',
+					note: "Tailwind blocks · Royal blue #1A56DB",
+					swatches: ["#1A56DB", "#EBF5FF", "#FFFFFF", "#111928"],
+					darkSwatches: ["#3F83F8", "#1F2937", "#1E3A5F", "#F9FAFB"],
+					url: "https://flowbite.com/",
+					linkLabel: "flowbite.com",
+				},
+				{
+					id: "parkui",
+					name: "Park UI",
+					cat: "CSS Frameworks",
+					cls: "theme-parkui",
+					brand: "Park UI",
+					pill: "Ark + Panda",
+					copy: "Ultra-restrained monochrome surfaces with razor-clean dark/light token contrast.",
+					primary: "Confirm",
+					secondary: "Dismiss",
+					font: "Plus Jakarta Sans",
+					fontCss: '"Plus Jakarta Sans", sans-serif',
+					note: "Restrained monochrome · Ark UI primitives",
+					swatches: ["#111111", "#FFFFFF", "#F4F4F4", "#525252"],
+					darkSwatches: ["#111111", "#EEEEEE", "#2A2A2A", "#A8A8A8"],
+					url: "https://park-ui.com/",
+					linkLabel: "park-ui.com",
+				},
+				{
+					id: "shoelace",
+					name: "Shoelace",
+					cat: "CSS Frameworks",
+					cls: "theme-shoelace",
+					brand: "Shoelace",
+					pill: "Web Comp",
+					copy: "Framework-agnostic web components with crisp sky-blue buttons and clean slate.",
+					primary: "Open Drawer",
+					secondary: "API",
+					font: "DM Sans",
+					fontCss: '"DM Sans", sans-serif',
+					note: "Web Components · Sky blue #0EA5E9",
+					swatches: ["#0EA5E9", "#E0F2FE", "#FFFFFF", "#1E293B"],
+					darkSwatches: ["#38BDF8", "#1E293B", "#0C4A6E", "#F1F5F9"],
+					url: "https://shoelace.style/",
+					linkLabel: "shoelace.style",
+				},
+				{
+					id: "openprops",
+					name: "Open Props",
+					cat: "CSS Frameworks",
+					cls: "theme-openprops",
+					brand: "Open Props",
+					pill: "CSS Vars",
+					copy: "Sub-atomic CSS custom properties featuring rich gradients, radii, and shadows.",
+					primary: "Copy Tokens",
+					secondary: "Explore",
+					font: "Space Grotesk",
+					fontCss: '"Space Grotesk", sans-serif',
+					note: "CSS custom properties · Gradient badges",
+					swatches: ["#6366F1", "#EC4899", "#F9FAFB", "#111827"],
+					darkSwatches: ["#6366F1", "#EC4899", "#111827", "#F9FAFB"],
+					url: "https://open-props.style/",
+					linkLabel: "open-props.style",
+				},
+				{
+					id: "tamagui",
+					name: "Tamagui",
+					cat: "CSS Frameworks",
+					cls: "theme-tamagui",
+					brand: "Tamagui",
+					pill: "Universal",
+					copy: "Cross-platform React Native + Web UI with cosmic purple and pink accents.",
+					primary: "Compile",
+					secondary: "Benchmarks",
+					font: "Inter · JetBrains",
+					fontCss: '"Inter", sans-serif',
+					note: "Universal UI · Violet #8B5CF6 & JetBrains Mono",
+					swatches: ["#8B5CF6", "#FDF2F8", "#FFFFFF", "#1E1B2E"],
+					darkSwatches: ["#8B5CF6", "#FF8ED4", "#0C0A14", "#302847"],
+					url: "https://tamagui.dev/",
+					linkLabel: "tamagui.dev",
+				},
+
+				// Editor & Color Themes (17)
+				{
+					id: "catppuccin",
+					name: "Catppuccin (Latte / Mocha)",
+					cat: "Editor & Color Themes",
+					cls: "theme-catppuccin",
+					brand: "Catppuccin",
+					pill: "Flavour",
+					copy: "Soothing pastel palette: warm Latte light mode & cozy Mocha dark mode.",
+					primary: "Apply",
+					secondary: "Preview",
+					font: "Nunito · JetBrains",
+					fontCss: '"Nunito", sans-serif',
+					note: "Mocha dark & Latte light · Mauve & Sapphire",
+					swatches: ["#1E66F5", "#8839EF", "#EFF1F5", "#4C4F69"],
+					darkSwatches: ["#1E1E2E", "#CBA6F7", "#89B4FA", "#A6E3A1"],
+					url: "https://catppuccin.com/",
+					linkLabel: "catppuccin.com",
+				},
+				{
+					id: "tokyonight",
+					name: "Tokyo Night (Day / Storm)",
+					cat: "Editor & Color Themes",
+					cls: "theme-tokyonight",
+					brand: "Tokyo Night",
+					pill: "Theme",
+					copy: "Tokyo Day bright paper & Storm neon skyline in crisp Fira Code typography.",
+					primary: "Connect",
+					secondary: "Logs",
+					font: "Fira Code",
+					fontCss: '"Fira Code", monospace',
+					note: "Tokyo Night Day & Storm · Neon blue #7AA2F7",
+					swatches: ["#2E7DE9", "#7847BD", "#E1E2E7", "#3760BF"],
+					darkSwatches: ["#1A1B26", "#7AA2F7", "#BB9AF7", "#7DCFFF"],
+					url: "https://github.com/tokyo-night/tokyo-night-vscode-theme",
+					linkLabel: "github.com/tokyo-night",
+				},
+				{
+					id: "dracula",
+					name: "Dracula / Alucard",
+					cat: "Editor & Color Themes",
+					cls: "theme-dracula",
+					brand: "Dracula",
+					pill: "PRO",
+					copy: "Iconic purple Dracula dark paired with its official warm Alucard light theme.",
+					primary: "Install Theme",
+					secondary: "Spec",
+					font: "Fira Code",
+					fontCss: '"Fira Code", monospace',
+					note: "Alucard light & Dracula dark · Fira Code",
+					swatches: ["#644AC9", "#A3144D", "#FFFBEB", "#1F1F1F"],
+					darkSwatches: ["#282A36", "#BD93F9", "#FF79C6", "#50FA7B"],
+					url: "https://draculatheme.com/",
+					linkLabel: "draculatheme.com",
+				},
+				{
+					id: "nord",
+					name: "Nord Arctic",
+					cat: "Editor & Color Themes",
+					cls: "theme-nord",
+					brand: "Nord",
+					pill: "Arctic",
+					copy: "Snow Storm light & Polar Night dark engineered for calm, low-fatigue focus.",
+					primary: "Frost Sync",
+					secondary: "Snow",
+					font: "Rubik · Source Code",
+					fontCss: '"Rubik", sans-serif',
+					note: "Polar Night & Snow Storm · Frost #88C0D0",
+					swatches: ["#5E81AC", "#ECEFF4", "#D8DEE9", "#2E3440"],
+					darkSwatches: ["#2E3440", "#3B4252", "#88C0D0", "#ECEFF4"],
+					url: "https://www.nordtheme.com/",
+					linkLabel: "nordtheme.com",
+				},
+				{
+					id: "gruvbox",
+					name: "Gruvbox",
+					cat: "Editor & Color Themes",
+					cls: "theme-gruvbox",
+					brand: "Gruvbox",
+					pill: "Retro",
+					copy: "Earthy cream paper light & warm brown retro dark with orange & olive green.",
+					primary: "Build",
+					secondary: "Run Tests",
+					font: "IBM Plex Mono",
+					fontCss: '"IBM Plex Mono", monospace',
+					note: "Cream light & Dark #282828 · Orange accents",
+					swatches: ["#AF3A03", "#FBF1C7", "#EBDBB2", "#3C3836"],
+					darkSwatches: ["#282828", "#FE8019", "#FABD2F", "#EBDBB2"],
+					url: "https://github.com/morhetz/gruvbox",
+					linkLabel: "github.com/morhetz/gruvbox",
+				},
+				{
+					id: "onedark",
+					name: "One Dark / One Light",
+					cat: "Editor & Color Themes",
+					cls: "theme-onedark",
+					brand: "One Dark Pro",
+					pill: "Atom",
+					copy: "Balanced Atom slate dark & clean One Light paired with crisp Source Code Pro.",
+					primary: "Open File",
+					secondary: "Diff",
+					font: "Source Code Pro",
+					fontCss: '"Source Code Pro", monospace',
+					note: "Atom One Light & Dark · Balanced contrast",
+					swatches: ["#4078F2", "#A626A4", "#FAFAFA", "#383A42"],
+					darkSwatches: ["#282C34", "#61AFEF", "#C678DD", "#98C379"],
+					url: "https://binaryify.github.io/OneDark-Pro/",
+					linkLabel: "OneDark-Pro",
+				},
+				{
+					id: "rosepine",
+					name: "Rosé Pine (Dawn / Main)",
+					cat: "Editor & Color Themes",
+					cls: "theme-rosepine",
+					brand: "Rosé Pine",
+					pill: "Soho",
+					copy: "Warm Rosé Pine Dawn light & deep velvet dark styled in italic Victor Mono.",
+					primary: "Activate",
+					secondary: "Moon",
+					font: "Victor Mono",
+					fontCss: '"Victor Mono", monospace',
+					note: "Dawn light & Main dark · Rose & Iris",
+					swatches: ["#907AA9", "#B4637A", "#FAF4ED", "#575279"],
+					darkSwatches: ["#191724", "#EBBCBA", "#C4A7E7", "#9CCFD8"],
+					url: "https://rosepinetheme.com/",
+					linkLabel: "rosepinetheme.com",
+				},
+				{
+					id: "solarized",
+					name: "Solarized",
+					cat: "Editor & Color Themes",
+					cls: "theme-solarized",
+					brand: "Solarized",
+					pill: "CIELAB",
+					copy: "Mathematically calibrated 16-color ocean teal dark & warm parchment light.",
+					primary: "Switch Mode",
+					secondary: "Palette",
+					font: "Inconsolata",
+					fontCss: '"Inconsolata", monospace',
+					note: "Precision CIELAB · Light #FDF6E3 / Dark #002B36",
+					swatches: ["#268BD2", "#FDF6E3", "#EEE8D5", "#586E75"],
+					darkSwatches: ["#002B36", "#268BD2", "#2AA198", "#B58900"],
+					url: "https://ethanschoonover.com/solarized/",
+					linkLabel: "ethanschoonover.com",
+				},
+				{
+					id: "monokai",
+					name: "Monokai Pro",
+					cat: "Editor & Color Themes",
+					cls: "theme-monokai",
+					brand: "Monokai Pro",
+					pill: "Classic",
+					copy: "Crisp paper light & warm charcoal dark accented with vivid pink & gold.",
+					primary: "Compile",
+					secondary: "Preview",
+					font: "Roboto Mono",
+					fontCss: '"Roboto Mono", monospace',
+					note: "Charcoal #2D2A2E · Vivid magenta & gold",
+					swatches: ["#E14775", "#FAFAFA", "#269D69", "#2D2A2E"],
+					darkSwatches: ["#2D2A2E", "#FF6188", "#FFD866", "#A9DC76"],
+					url: "https://monokai.pro/",
+					linkLabel: "monokai.pro",
+				},
+				{
+					id: "everforest",
+					name: "Everforest",
+					cat: "Editor & Color Themes",
+					cls: "theme-everforest",
+					brand: "Everforest",
+					pill: "Natural",
+					copy: "Soft forest green-slate & warm parchment tones crafted for zero eye strain.",
+					primary: "Save Tree",
+					secondary: "Branch",
+					font: "JetBrains Mono",
+					fontCss: '"JetBrains Mono", monospace',
+					note: "Forest light & dark · Sage green #A7C080",
+					swatches: ["#8DA101", "#FDF6E3", "#F4F0D9", "#5C6A72"],
+					darkSwatches: ["#2D353B", "#A7C080", "#DBBC7F", "#D3C6AA"],
+					url: "https://github.com/sainnhe/everforest",
+					linkLabel: "github.com/sainnhe",
+				},
+				{
+					id: "kanagawa",
+					name: "Kanagawa (Lotus / Wave)",
+					cat: "Editor & Color Themes",
+					cls: "theme-kanagawa",
+					brand: "Kanagawa",
+					pill: "Hokusai",
+					copy: "Inspired by Hokusai's Great Wave: Lotus parchment light & Sumi ink Wave dark.",
+					primary: "Launch",
+					secondary: "Explore",
+					font: "Shippori Mincho",
+					fontCss: '"IBM Plex Mono", monospace',
+					note: "Lotus light & Wave dark · Shippori Mincho",
+					swatches: ["#4D699B", "#F2ECBC", "#E5DDB0", "#545464"],
+					darkSwatches: ["#1F1F28", "#7E9CD8", "#957FB8", "#DCD7BA"],
+					url: "https://github.com/rebelot/kanagawa.nvim",
+					linkLabel: "github.com/rebelot",
+				},
+				{
+					id: "ayu",
+					name: "Ayu (Light / Mirage)",
+					cat: "Editor & Color Themes",
+					cls: "theme-ayu",
+					brand: "Ayu Theme",
+					pill: "Mirage",
+					copy: "Crisp white Ayu Light & twilight blue-slate Mirage accented with gold & cyan.",
+					primary: "Run Task",
+					secondary: "Debug",
+					font: "Roboto Mono",
+					fontCss: '"Roboto Mono", monospace',
+					note: "Ayu Light & Mirage · Gold & sky cyan",
+					swatches: ["#399EE6", "#FAFAFA", "#F2AE49", "#5C6166"],
+					darkSwatches: ["#1F2430", "#73D0FF", "#FFCC66", "#BAE67E"],
+					url: "https://github.com/ayu-theme/ayu-colors",
+					linkLabel: "github.com/ayu-theme",
+				},
+				{
+					id: "synthwave84",
+					name: "SynthWave '84",
+					cat: "Editor & Color Themes",
+					cls: "theme-synthwave84",
+					brand: "SynthWave '84",
+					pill: "NEON GLOW",
+					copy: "Retro-futuristic 80s neon magenta and cyan over outrun night or lilac day.",
+					primary: "Engage",
+					secondary: "Turbo",
+					font: "Orbitron · Fira Code",
+					fontCss: '"Fira Code", monospace',
+					note: "Orbitron chrome · Glowing neon magenta",
+					swatches: ["#C026D3", "#0284C7", "#F8F2FF", "#3B1F54"],
+					darkSwatches: ["#262335", "#FF7EDB", "#36F9F6", "#FEDE5D"],
+					url: "https://github.com/robb0wen/synthwave-vscode",
+					linkLabel: "github.com/robb0wen",
+				},
+				{
+					id: "nightowl",
+					name: "Night Owl / Light Owl",
+					cat: "Editor & Color Themes",
+					cls: "theme-nightowl",
+					brand: "Night Owl",
+					pill: "Owl",
+					copy: "Fine-tuned deep midnight navy & crisp Light Owl styled with cursive Victor Mono.",
+					primary: "Inspect",
+					secondary: "Tests",
+					font: "Victor Mono",
+					fontCss: '"Victor Mono", monospace',
+					note: "Light Owl & Night Owl · Victor Mono italics",
+					swatches: ["#4876D6", "#994CC3", "#FBFBFB", "#403F53"],
+					darkSwatches: ["#011627", "#82AAFF", "#C792EA", "#ADDB67"],
+					url: "https://github.com/sdras/night-owl-vscode-theme",
+					linkLabel: "github.com/sdras",
+				},
+				{
+					id: "vesper",
+					name: "Vesper",
+					cat: "Editor & Color Themes",
+					cls: "theme-vesper",
+					brand: "Vesper",
+					pill: "Peppermint",
+					copy: "Minimalist obsidian dark & clean paper light accented with peach & peppermint.",
+					primary: "Format",
+					secondary: "Save",
+					font: "Geist Mono",
+					fontCss: '"Geist Mono", monospace',
+					note: "Minimalist Geist Mono · Peach & peppermint",
+					swatches: ["#C26B27", "#0D9488", "#FAFAFA", "#171717"],
+					darkSwatches: ["#101010", "#FFC799", "#99FFE4", "#FFFFFF"],
+					url: "https://github.com/raunofreiberg/vesper",
+					linkLabel: "github.com/raunofreiberg",
+				},
+				{
+					id: "poimandres",
+					name: "Poimandres",
+					cat: "Editor & Color Themes",
+					cls: "theme-poimandres",
+					brand: "Poimandres",
+					pill: "Minimal",
+					copy: "Semantic focus theme in icy blue and mint teal across clean light & slate dark.",
+					primary: "Focus",
+					secondary: "Terminal",
+					font: "Space Mono",
+					fontCss: '"Space Mono", monospace',
+					note: "Mint teal #5DE4C7 · Space Mono focus",
+					swatches: ["#0EA5E9", "#10B981", "#F4F7FA", "#1E293B"],
+					darkSwatches: ["#1B1E28", "#5DE4C7", "#ADD7FF", "#E4F0FB"],
+					url: "https://github.com/drcmda/poimandres-theme",
+					linkLabel: "github.com/drcmda",
+				},
+				{
+					id: "oxocarbon",
+					name: "Oxocarbon",
+					cat: "Editor & Color Themes",
+					cls: "theme-oxocarbon",
+					brand: "Oxocarbon",
+					pill: "IBM Dark",
+					copy: "Carbon-inspired Light & Dark dual palette featuring punchy magenta & cyan.",
+					primary: "Compile",
+					secondary: "Status",
+					font: "IBM Plex Mono",
+					fontCss: '"IBM Plex Mono", monospace',
+					note: "Carbon inspired · Magenta #EE5396 & cyan",
+					swatches: ["#0F62FE", "#EE5396", "#FFFFFF", "#161616"],
+					darkSwatches: ["#161616", "#33B1FF", "#EE5396", "#42BE65"],
+					url: "https://github.com/nyoom-engineering/oxocarbon.nvim",
+					linkLabel: "github.com/nyoom",
+				},
+
+				// Retro & Terminal (10)
+				{
+					id: "win98",
+					name: "Windows 98 (98.css)",
+					cat: "Retro & Terminal",
+					cls: "theme-win98",
+					brand: "System.exe",
+					pill: "98",
+					copy: "Authentic 3D beveled gray chrome & navy titlebar plus high-contrast dark theme.",
+					primary: "OK",
+					secondary: "Cancel",
+					font: "Pixelated MS Sans",
+					fontCss: '"Pixelated MS Sans Serif", Arial, sans-serif',
+					note: "Beveled 3D borders · Pixelated MS Sans Serif",
+					swatches: ["#C0C0C0", "#000080", "#1084D0", "#FFFFFF"],
+					darkSwatches: ["#008080", "#000060", "#1F1F24", "#FFFFFF"],
+					url: "https://jdan.github.io/98.css/",
+					linkLabel: "98.css",
+				},
+				{
+					id: "winxp",
+					name: "Windows XP (Luna / Zune)",
+					cat: "Retro & Terminal",
+					cls: "theme-winxp",
+					brand: "My Computer",
+					pill: "XP",
+					copy: "Glossy Luna blue titlebar in light mode & iconic Zune Noir orange in dark mode.",
+					primary: "OK",
+					secondary: "Start",
+					font: "Pixelated MS · Trebuchet",
+					fontCss: '"Pixelated MS Sans Serif", Tahoma, sans-serif',
+					note: "Luna Light & Zune Noir Dark · Glossy CTAs",
+					swatches: ["#0053EE", "#ECE9D8", "#3B9E28", "#FFFFFF"],
+					darkSwatches: ["#1F1F23", "#27272A", "#FF6A00", "#F4F4F5"],
+					url: "https://botoxparty.github.io/XP.css/",
+					linkLabel: "XP.css",
+				},
+				{
+					id: "win7",
+					name: "Windows 7 Aero (7.css)",
+					cat: "Retro & Terminal",
+					cls: "theme-win7",
+					brand: "Aero Glass",
+					pill: "Win7",
+					copy: "Translucent sky blue or smoked obsidian Aero glass with reflective buttons.",
+					primary: "Apply",
+					secondary: "Properties",
+					font: "Calibri · Noto Sans",
+					fontCss: 'Calibri, "Noto Sans", "Segoe UI", sans-serif',
+					note: "Aero glass reflection · Light sky & dark smoked",
+					swatches: ["#D2E8F8", "#A7D9F5", "#3C7FB1", "#FFFFFF"],
+					darkSwatches: ["#1C2C40", "#4DA6FF", "#2D5D8C", "#F1F5F9"],
+					url: "https://khang-nd.github.io/7.css/",
+					linkLabel: "7.css",
+				},
+				{
+					id: "systemcss",
+					name: "Classic Mac OS (System.css)",
+					cat: "Retro & Terminal",
+					cls: "theme-systemcss",
+					brand: "Finder 1984",
+					pill: "1-Bit",
+					copy: "Stark 1-bit pixel UI with striped title bars in classic white or inverted dark.",
+					primary: "Open",
+					secondary: "Eject",
+					font: "Chicago · Monaco",
+					fontCss: '"Chicago", "Monaco", monospace',
+					note: "Chicago 1984 bitmap · Striped title bar",
+					swatches: ["#FFFFFF", "#000000", "#FFFFFF", "#000000"],
+					darkSwatches: ["#000000", "#FFFFFF", "#000000", "#FFFFFF"],
+					url: "https://sakofchit.github.io/system.css/",
+					linkLabel: "system.css",
+				},
+				{
+					id: "nes",
+					name: "8-Bit Arcade (NES.css)",
+					cat: "Retro & Terminal",
+					cls: "theme-nes",
+					brand: "PLAYER 1",
+					pill: "8-BIT",
+					copy: "Stepped pixel box-shadow borders & nostalgic Press Start 2P arcade typography.",
+					primary: "START",
+					secondary: "RESET",
+					font: "Press Start 2P",
+					fontCss: '"Press Start 2P", monospace',
+					note: "Pixel borders · Default light & is-dark mode",
+					swatches: ["#FFFFFF", "#209CEE", "#F7D51D", "#E76E55"],
+					darkSwatches: ["#212529", "#209CEE", "#F7D51D", "#E76E55"],
+					url: "https://nostalgic-css.github.io/NES.css/",
+					linkLabel: "NES.css",
+				},
+				{
+					id: "terminalcss",
+					name: "Terminal.css",
+					cat: "Retro & Terminal",
+					cls: "theme-terminalcss",
+					brand: "root@shell:~$",
+					pill: "TTY",
+					copy: "Zero-radius Monaco terminal UI with sharp outlines and hot pink CTAs.",
+					primary: "Execute",
+					secondary: "Clear",
+					font: "Monaco · Menlo",
+					fontCss: '"Monaco", Menlo, "Lucida Console", monospace',
+					note: "0px Monaco · Light & dark terminal grid",
+					swatches: ["#FFFFFF", "#D20962", "#0277BD", "#151515"],
+					darkSwatches: ["#222225", "#62C4FF", "#FF2E88", "#FFFFFF"],
+					url: "https://terminalcss.xyz/",
+					linkLabel: "terminalcss.xyz",
+				},
+				{
+					id: "charm",
+					name: "Charm Lip Gloss TUI",
+					cat: "Retro & Terminal",
+					cls: "theme-charm",
+					brand: "✦ Charm TUI",
+					pill: "ANSI",
+					copy: "Glamorous CLI/TUI aesthetic with vivid purple borders and ANSI color pops.",
+					primary: "Run Bubble",
+					secondary: "Quit",
+					font: "JetBrains Mono",
+					fontCss: '"JetBrains Mono", monospace',
+					note: "Adaptive Lip Gloss · Light & Dark terminal",
+					swatches: ["#FAF8FF", "#7D56F4", "#D633B8", "#047857"],
+					darkSwatches: ["#14121D", "#7D56F4", "#FF77E9", "#04B575"],
+					url: "https://charm.land/",
+					linkLabel: "charm.land",
+				},
+				{
+					id: "tuicss",
+					name: "TuiCss (MS-DOS Turbo)",
+					cat: "Retro & Terminal",
+					cls: "theme-tuicss",
+					brand: "TURBO.EXE",
+					pill: "F10 Menu",
+					copy: "Borland Turbo Vision DOS blue screen & ice-cyan light in Perfect DOS VGA 437 font.",
+					primary: "Compile",
+					secondary: "Exit",
+					font: "Perfect DOS VGA 437",
+					fontCss: '"Perfect DOS VGA 437 Win", "Lucida Console", monospace',
+					note: "Perfect DOS VGA 437 · Blue & cyan · Hard shadow",
+					swatches: ["#E2F1F8", "#0000A8", "#008000", "#000000"],
+					darkSwatches: ["#0000A8", "#00A8A8", "#00A800", "#FFFF55"],
+					url: "https://vinibiavatti1.github.io/TuiCss/",
+					linkLabel: "TuiCss",
+				},
+				{
+					id: "psone",
+					name: "PSone.css (PlayStation 1)",
+					cat: "Retro & Terminal",
+					cls: "theme-psone",
+					brand: "PSone UI",
+					pill: "MEMORY CARD",
+					copy: "1994 PlayStation light gray plastic bevels & dark onyx devkit in Play font.",
+					primary: "Load Game",
+					secondary: "Cancel",
+					font: "Play",
+					fontCss: '"Play", sans-serif',
+					note: "Play font · PS1 gray & onyx devkit bevels",
+					swatches: ["#BCBCBC", "#595959", "#00CCFF", "#FF4466"],
+					darkSwatches: ["#27272A", "#0066CC", "#00CCFF", "#FF4466"],
+					url: "https://98mprice.github.io/PSone.css/",
+					linkLabel: "PSone.css",
+				},
+				{
+					id: "watercss",
+					name: "Water.css",
+					cat: "Retro & Terminal",
+					cls: "theme-watercss",
+					brand: "Water.css",
+					pill: "Drop-In",
+					copy: "Simple classless stylesheet that seamlessly adapts between Light & Dark schemes.",
+					primary: "Submit",
+					secondary: "Reset",
+					font: "System UI",
+					fontCss:
+						'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+					note: "Classless light #FFF & dark #202B38",
+					swatches: ["#FFFFFF", "#EFEFEF", "#0076D1", "#363636"],
+					darkSwatches: ["#202B38", "#161F27", "#41ADFF", "#DBDBDB"],
+					url: "https://watercss.kognise.dev/",
+					linkLabel: "watercss.kognise.dev",
+				},
+
+				// Editorial & Tactile (11)
+				{
+					id: "gumroad",
+					name: "Neo-Brutalism (Gumroad)",
+					cat: "Editorial & Tactile",
+					cls: "theme-gumroad",
+					brand: "GUMROAD",
+					pill: "NEW",
+					copy: "Thick 2.5px strokes, hard offset shadows, and bold candy pink/yellow.",
+					primary: "Start Selling",
+					secondary: "Preview",
+					font: "Space Grotesk",
+					fontCss: '"Space Grotesk", sans-serif',
+					note: "Hard offset shadow · Bold 2.5px outline",
+					swatches: ["#FF90E8", "#FFC900", "#000000", "#FFFFFF"],
+					darkSwatches: ["#FF90E8", "#FFC900", "#18181B", "#FFFFFF"],
+					url: "https://gumroad.com/",
+					linkLabel: "gumroad.com",
+				},
+				{
+					id: "teenage",
+					name: "Swiss Hardware (Teenage Eng.)",
+					cat: "Editorial & Tactile",
+					cls: "theme-teenage",
+					brand: "OP-1 FIELD",
+					pill: "44.1kHz",
+					copy: "Braun/Swiss aluminum light & anodized black field chassis with safety orange.",
+					primary: "Trigger",
+					secondary: "Patch",
+					font: "Space Mono",
+					fontCss: '"Space Mono", monospace',
+					note: "Aluminum / Anodized · Safety orange #FF4D00",
+					swatches: ["#EFEFEF", "#FF4D00", "#141414", "#DCDCDC"],
+					darkSwatches: ["#181818", "#FF4D00", "#2A2A2A", "#F2F2F2"],
+					url: "https://teenage.engineering/",
+					linkLabel: "teenage.engineering",
+				},
+				{
+					id: "substack",
+					name: "Editorial Print (Substack)",
+					cat: "Editorial & Tactile",
+					cls: "theme-substack",
+					brand: "The Weekly Essay",
+					pill: "Issue #42",
+					copy: "Newsreader editorial headlines paired with crisp paper light or night ink.",
+					primary: "Subscribe",
+					secondary: "Read More",
+					font: "Newsreader · Inter",
+					fontCss: '"Newsreader", Georgia, serif',
+					note: "Newsreader serif · High readability · #FF6719",
+					swatches: ["#FFFFFF", "#FF6719", "#1A1A1A", "#FFF0E6"],
+					darkSwatches: ["#1A1918", "#FF6719", "#331B0E", "#F4F4F2"],
+					url: "https://substack.com/",
+					linkLabel: "substack.com",
+				},
+				{
+					id: "flexoki",
+					name: "Flexoki (Inky Paper)",
+					cat: "Editorial & Tactile",
+					cls: "theme-flexoki",
+					brand: "Flexoki",
+					pill: "Analog",
+					copy: "Archival warm paper & fountain-pen dark ink with Literata literary serif.",
+					primary: "Save Note",
+					secondary: "Archive",
+					font: "Literata · Inter",
+					fontCss: '"Literata", "Inter", serif',
+					note: "Paper #FFFCF0 & Ink #100F0F · Literata",
+					swatches: ["#FFFCF0", "#100F0F", "#24837B", "#BC5215"],
+					darkSwatches: ["#100F0F", "#CECDC3", "#3AA99F", "#DA702C"],
+					url: "https://stephango.com/flexoki",
+					linkLabel: "stephango.com/flexoki",
+				},
+				{
+					id: "glassmorphism",
+					name: "Glassmorphism (css.glass)",
+					cat: "Editorial & Tactile",
+					cls: "theme-glassmorphism",
+					stage: "mesh-stage",
+					brand: "Frosted UI",
+					pill: "Blur 16px",
+					copy: "Frosted daylight & smoked obsidian translucent glass panels over color meshes.",
+					primary: "Continue",
+					secondary: "Inspect",
+					font: "Plus Jakarta Sans",
+					fontCss: '"Plus Jakarta Sans", sans-serif',
+					note: "backdrop-filter: blur(16px) · Light & smoked glass",
+					swatches: ["#818CF8", "#F472B6", "#E0E7FF", "#0F172A"],
+					darkSwatches: ["#6366F1", "#EC4899", "#06B6D4", "#FFFFFF"],
+					url: "https://css.glass/",
+					linkLabel: "css.glass",
+				},
+				{
+					id: "neumorphism",
+					name: "Neumorphism (Soft UI)",
+					cat: "Editorial & Tactile",
+					cls: "theme-neumorphism",
+					stage: "neu-stage",
+					brand: "Soft Extrude",
+					pill: "Pressed",
+					copy: "Monochrome tactile surfaces sculpted with dual shadows in soft gray or charcoal.",
+					primary: "Press Me",
+					secondary: "Inset",
+					font: "Nunito",
+					fontCss: '"Nunito", sans-serif',
+					note: "Soft UI extrude · Clay #E0E5EC / Matte #292D32",
+					swatches: ["#E0E5EC", "#FFFFFF", "#BEC3C9", "#4F46E5"],
+					darkSwatches: ["#292D32", "#353A40", "#1D2024", "#818CF8"],
+					url: "https://neumorphism.io/",
+					linkLabel: "neumorphism.io",
+				},
+				{
+					id: "papercss",
+					name: "Hand-Drawn (PaperCSS)",
+					cat: "Editorial & Tactile",
+					cls: "theme-papercss",
+					brand: "SketchPad",
+					pill: "Draft",
+					copy: "Playful hand-sketched borders styled in Neucha headings and Patrick Hand SC.",
+					primary: "Draw Box",
+					secondary: "Publish",
+					font: "Neucha · Patrick Hand SC",
+					fontCss: '"Neucha", "Patrick Hand SC", sans-serif',
+					note: "Neucha + Patrick Hand SC · Sketchy PaperCSS",
+					swatches: ["#FFFFFF", "#41403E", "#FFF9C4", "#0071DE"],
+					darkSwatches: ["#26292B", "#EFEFEF", "#3E3B2C", "#3B82F6"],
+					url: "https://www.getpapercss.com/",
+					linkLabel: "getpapercss.com",
+				},
+				{
+					id: "tufte",
+					name: "Tufte CSS Book",
+					cat: "Editorial & Tactile",
+					cls: "theme-tufte",
+					brand: "Edward Tufte",
+					pill: "Sidenote",
+					copy: "Classical ET Book typography in warm ivory or charcoal dark mode.",
+					primary: "Read Essay",
+					secondary: "Footnote 1",
+					font: "ET Book",
+					fontCss: '"et-book", Palatino, Georgia, serif',
+					note: "Real et-book WOFF · Warm ivory & dark paper",
+					swatches: ["#FFFFF8", "#111111", "#A00000", "#E6E3D3"],
+					darkSwatches: ["#151515", "#DDDDDD", "#FF857D", "#30302B"],
+					url: "https://edwardtufte.github.io/tufte-css/",
+					linkLabel: "tufte-css",
+				},
+				{
+					id: "mvpcss",
+					name: "MVP.css",
+					cat: "Editorial & Tactile",
+					cls: "theme-mvpcss",
+					brand: "MVP.css",
+					pill: "Zero Class",
+					copy: "Clean drop-in semantic HTML cards supporting both native light & dark color-scheme.",
+					primary: "Launch MVP",
+					secondary: "Docs",
+					font: "System Sans",
+					fontCss:
+						'-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+					note: "Zero-class HTML · Light & auto dark scheme",
+					swatches: ["#118BEE", "#FFFFFF", "#F4F4F4", "#000000"],
+					darkSwatches: ["#118BEE", "#181A1B", "#1E3448", "#E8E6E3"],
+					url: "https://andybrewer.github.io/mvp/",
+					linkLabel: "andybrewer.github.io/mvp",
+				},
+				{
+					id: "hackernews",
+					name: "Hacker News Minimal",
+					cat: "Editorial & Tactile",
+					cls: "theme-hackernews",
+					brand: "Y Hacker News",
+					pill: "248 pts",
+					copy: "Iconic #FF6600 orange bar over warm #F6F6EF lists or darkened reader canvas.",
+					primary: "Upvote",
+					secondary: "84 comments",
+					font: "Verdana",
+					fontCss: "Verdana, Geneva, sans-serif",
+					note: "Verdana · HN orange #FF6600 · Warm light/dark",
+					swatches: ["#FF6600", "#F6F6EF", "#000000", "#828282"],
+					darkSwatches: ["#FF6600", "#1B1B18", "#D4D4C8", "#9C9C90"],
+					url: "https://news.ycombinator.com/",
+					linkLabel: "news.ycombinator.com",
+				},
+				{
+					id: "monoweb",
+					name: "The Monospace Web",
+					cat: "Editorial & Tactile",
+					cls: "theme-monoweb",
+					brand: "MONO_WEB",
+					pill: "CH-GRID",
+					copy: "Strict JetBrains Mono character-grid layout in stark B&W Light & Inverted Dark.",
+					primary: "EXECUTE",
+					secondary: "INDEX",
+					font: "JetBrains Mono",
+					fontCss: '"JetBrains Mono", monospace',
+					note: "Strict JetBrains Mono grid · Stark B&W / Inverted",
+					swatches: ["#FFFFFF", "#000000", "#000000", "#FFFFFF"],
+					darkSwatches: ["#000000", "#FFFFFF", "#FFFFFF", "#000000"],
+					url: "https://owickstrom.github.io/the-monospace-web/",
+					linkLabel: "the-monospace-web",
+				},
+
+				// Additional Real-World Design Systems (+10)
+				{
+					id: "paste",
+					name: "Twilio Paste",
+					cat: "Design Systems",
+					cls: "theme-paste",
+					brand: "Twilio Paste",
+					pill: "GA",
+					copy: "Accessible enterprise comms UI with crisp Twilio red outlines and cobalt blue.",
+					primary: "Send SMS",
+					secondary: "Alert Rule",
+					font: "Inter",
+					fontCss: '"Inter", sans-serif',
+					note: "Twilio Cobalt #0263E0 · Crimson outline",
+					swatches: ["#0263E0", "#F22F46", "#FFFFFF", "#121C2D"],
+					darkSwatches: ["#0263E0", "#FF6B7D", "#121C2D", "#F4F4F6"],
+					url: "https://paste.twilio.design/",
+					linkLabel: "paste.twilio.design",
+				},
+				{
+					id: "duolingo",
+					name: "Duolingo Design",
+					cat: "Design Systems",
+					cls: "theme-duolingo",
+					brand: "duolingo",
+					pill: "STREAK 7",
+					copy: "Tactile 3D extruded borders, vibrant owl green CTAs, and friendly rounded type.",
+					primary: "Continue",
+					secondary: "Practice",
+					font: "Fredoka · Nunito",
+					fontCss: '"Fredoka", "Nunito", sans-serif',
+					note: "Chunky 3D pill buttons · Owl green #58CC02",
+					swatches: ["#58CC02", "#1CB0F6", "#FFFFFF", "#3C3C3C"],
+					darkSwatches: ["#58CC02", "#49C0F8", "#131F24", "#F1F7FB"],
+					url: "https://design.duolingo.com/",
+					linkLabel: "design.duolingo.com",
+				},
+				{
+					id: "wise",
+					name: "Wise Design",
+					cat: "Design Systems",
+					cls: "theme-wise",
+					brand: "WISE",
+					pill: "FX LIVE",
+					copy: "High-visibility electric lime pills balanced with deep forest green ink.",
+					primary: "Send Money",
+					secondary: "Convert",
+					font: "Inter",
+					fontCss: '"Inter", sans-serif',
+					note: "Electric lime #9FE870 · Forest green #163300",
+					swatches: ["#9FE870", "#163300", "#FFFFFF", "#0E0F0C"],
+					darkSwatches: ["#9FE870", "#163300", "#121511", "#F2F5F0"],
+					url: "https://wise.design/",
+					linkLabel: "wise.design",
+				},
+				{
+					id: "uswds",
+					name: "U.S. Web Design System",
+					cat: "Design Systems",
+					cls: "theme-uswds",
+					brand: "USA.gov UI",
+					pill: "PUBLIC",
+					copy: "Civic Public Sans readability, federal blue rule, and accessible crimson actions.",
+					primary: "Apply Online",
+					secondary: "Benefits",
+					font: "Public Sans",
+					fontCss: '"Public Sans", sans-serif',
+					note: "Public Sans · Civic blue #005EA2 · AAA legibility",
+					swatches: ["#005EA2", "#D83933", "#FFFFFF", "#1B1B1B"],
+					darkSwatches: ["#4F97D1", "#E5493A", "#161B22", "#F0F3F6"],
+					url: "https://designsystem.digital.gov/",
+					linkLabel: "designsystem.digital.gov",
+				},
+				{
+					id: "bbcgel",
+					name: "BBC GEL",
+					cat: "Design Systems",
+					cls: "theme-bbcgel",
+					brand: "BBC News",
+					pill: "LIVE",
+					copy: "Editorial clarity anchored by bold BBC crimson border accent and Lora headlines.",
+					primary: "Read Story",
+					secondary: "Watch",
+					font: "Lora · Inter",
+					fontCss: '"Lora", "Inter", sans-serif',
+					note: "BBC Crimson #BB1919 · Stark broadcast grid",
+					swatches: ["#BB1919", "#141414", "#FFFFFF", "#F6F6F6"],
+					darkSwatches: ["#BB1919", "#EB4444", "#141414", "#F8F8F8"],
+					url: "https://www.bbc.co.uk/gel",
+					linkLabel: "bbc.co.uk/gel",
+				},
+				{
+					id: "goldman",
+					name: "Goldman Sachs Design",
+					cat: "Design Systems",
+					cls: "theme-goldman",
+					brand: "GS Design",
+					pill: "MARKETS",
+					copy: "Institutional financial surfaces with muted steel-blue tokens and crisp 2px rules.",
+					primary: "View Desk",
+					secondary: "Export",
+					font: "IBM Plex Sans",
+					fontCss: '"IBM Plex Sans", sans-serif',
+					note: "Steel blue #7399C6 · Institutional clarity",
+					swatches: ["#1B2A4A", "#7399C6", "#FFFFFF", "#1C2430"],
+					darkSwatches: ["#7399C6", "#0F1624", "#1C2C47", "#E6ECF4"],
+					url: "https://design.gs.com/",
+					linkLabel: "design.gs.com",
+				},
+				{
+					id: "evergreen",
+					name: "Segment Evergreen",
+					cat: "Design Systems",
+					cls: "theme-evergreen",
+					brand: "Evergreen",
+					pill: "Connected",
+					copy: "Pragmatic B2B analytics UI combining crisp slate borders and emerald status badges.",
+					primary: "Add Source",
+					secondary: "Schema",
+					font: "Inter",
+					fontCss: '"Inter", sans-serif',
+					note: "Segment Blue #3366FF · Mint #52BD95",
+					swatches: ["#3366FF", "#DCF2EA", "#FFFFFF", "#101840"],
+					darkSwatches: ["#4D7CFF", "#52BD95", "#121526", "#EDF0F7"],
+					url: "https://evergreen.segment.com/",
+					linkLabel: "evergreen.segment.com",
+				},
+				{
+					id: "thumbprint",
+					name: "Thumbtack Thumbprint",
+					cat: "Design Systems",
+					cls: "theme-thumbprint",
+					brand: "Thumbprint",
+					pill: "Verified",
+					copy: "Clean service-marketplace cards with friendly cerulean blue and crisp radii.",
+					primary: "Book Pro",
+					secondary: "Quotes",
+					font: "Plus Jakarta Sans",
+					fontCss: '"Plus Jakarta Sans", sans-serif',
+					note: "Cerulean #009FD9 · Clean service cards",
+					swatches: ["#009FD9", "#E5F6FC", "#FFFFFF", "#2F3033"],
+					darkSwatches: ["#009FD9", "#38BDF8", "#191C20", "#F0F2F5"],
+					url: "https://thumbprint.design/",
+					linkLabel: "thumbprint.design",
+				},
+				{
+					id: "spotify",
+					name: "Spotify Encore",
+					cat: "Design Systems",
+					cls: "theme-spotify",
+					brand: "Spotify",
+					pill: "NOW PLAYING",
+					copy: "Dark obsidian audio surfaces energized by signature #1ED760 neon pill CTAs.",
+					primary: "Play Mix",
+					secondary: "Save",
+					font: "Plus Jakarta Sans",
+					fontCss: '"Plus Jakarta Sans", sans-serif',
+					note: "Spotify #1ED760 · Pitch dark & clean light",
+					swatches: ["#1ED760", "#FFFFFF", "#E7FAEE", "#121212"],
+					darkSwatches: ["#1ED760", "#121212", "#242424", "#FFFFFF"],
+					url: "https://spotify.design/",
+					linkLabel: "spotify.design",
+				},
+				{
+					id: "elasticeui",
+					name: "Elastic UI (EUI)",
+					cat: "Design Systems",
+					cls: "theme-elasticeui",
+					brand: "Elastic EUI",
+					pill: "KIBANA",
+					copy: "Observability and search workspace featuring Elastic teal pills and sapphire blue.",
+					primary: "Run Query",
+					secondary: "Visualize",
+					font: "Inter · Roboto Mono",
+					fontCss: '"Inter", sans-serif',
+					note: "Elastic Teal #00BFB3 · Sapphire #0077CC",
+					swatches: ["#0077CC", "#00BFB3", "#FFFFFF", "#1A1C21"],
+					darkSwatches: ["#36A2EF", "#00BFB3", "#1D1E24", "#DFE5EF"],
+					url: "https://eui.elastic.co/",
+					linkLabel: "eui.elastic.co",
+				},
+
+				// Additional SaaS & Product (+10)
+				{
+					id: "nextjs",
+					name: "Next.js Docs",
+					cat: "SaaS & Product",
+					cls: "theme-nextjs",
+					brand: "NEXT.js",
+					pill: "App Router",
+					copy: "Sharp monochrome documentation layout paired with Geist Sans & Geist Mono.",
+					primary: "Start Learning",
+					secondary: "Templates",
+					font: "Geist · Geist Mono",
+					fontCss: '"Geist", sans-serif',
+					note: "Geist Sans/Mono · Monochrome hairline cards",
+					swatches: ["#171717", "#0070F3", "#FFFFFF", "#EAEAEA"],
+					darkSwatches: ["#0A0A0A", "#3291FF", "#EDEDED", "#262626"],
+					url: "https://nextjs.org/",
+					linkLabel: "nextjs.org",
+				},
+				{
+					id: "arc",
+					name: "Arc Browser",
+					cat: "SaaS & Product",
+					cls: "theme-arc",
+					brand: "Arc",
+					pill: "Space",
+					copy: "Expressive warm cream or twilight indigo workspace blended with Lora serif flair.",
+					primary: "New Boost",
+					secondary: "Tidy Tabs",
+					font: "Lora · Jakarta",
+					fontCss: '"Plus Jakarta Sans", sans-serif',
+					note: "Soft gradient chrome · Warm cream & twilight",
+					swatches: ["#3E32B5", "#FFFDF8", "#F4EEFF", "#1F1B38"],
+					darkSwatches: ["#FFE57F", "#1B182D", "#2A1F3D", "#F8F6FF"],
+					url: "https://arc.net/",
+					linkLabel: "arc.net",
+				},
+				{
+					id: "loom",
+					name: "Loom Video",
+					cat: "SaaS & Product",
+					cls: "theme-loom",
+					brand: "loom",
+					pill: "REC 1080p",
+					copy: "Friendly async video aesthetic with signature iris-blurple full-pill actions.",
+					primary: "Record Loom",
+					secondary: "Share",
+					font: "Plus Jakarta Sans",
+					fontCss: '"Plus Jakarta Sans", sans-serif',
+					note: "Loom Blurple #625DF5 · Full-pill actions",
+					swatches: ["#625DF5", "#EFF0FF", "#FFFFFF", "#18172B"],
+					darkSwatches: ["#625DF5", "#9F9CFF", "#17162B", "#F5F5FF"],
+					url: "https://www.loom.com/",
+					linkLabel: "loom.com",
+				},
+				{
+					id: "retool",
+					name: "Retool",
+					cat: "SaaS & Product",
+					cls: "theme-retool",
+					brand: "Retool",
+					pill: "SQL",
+					copy: "Dense internal-tool builder aesthetic with utility steel borders & IBM Plex Mono.",
+					primary: "Deploy App",
+					secondary: "Preview",
+					font: "Inter · IBM Mono",
+					fontCss: '"Inter", sans-serif',
+					note: "Dense tool builder · Utility blue #3D75E4",
+					swatches: ["#3D75E4", "#EEF3FC", "#FFFFFF", "#1B1E24"],
+					darkSwatches: ["#3D75E4", "#16181D", "#23262E", "#EBEDF2"],
+					url: "https://retool.com/",
+					linkLabel: "retool.com",
+				},
+				{
+					id: "planetscale",
+					name: "PlanetScale",
+					cat: "SaaS & Product",
+					cls: "theme-planetscale",
+					brand: "PlanetScale",
+					pill: "main",
+					copy: "Database developer elegance pairing obsidian grays with vibrant flame orange.",
+					primary: "Deploy Branch",
+					secondary: "Insights",
+					font: "Geist · Geist Mono",
+					fontCss: '"Geist", sans-serif',
+					note: "Serverless DB · Flame orange #F35815",
+					swatches: ["#111111", "#F35815", "#FAFAFA", "#E4E4E7"],
+					darkSwatches: ["#111111", "#F35815", "#FF7A45", "#FAFAFA"],
+					url: "https://planetscale.com/",
+					linkLabel: "planetscale.com",
+				},
+				{
+					id: "turso",
+					name: "Turso",
+					cat: "SaaS & Product",
+					cls: "theme-turso",
+					brand: "TURSO",
+					pill: "libSQL",
+					copy: "Deep forest-obsidian database canvas electrified with signature #4FF8D2 mint.",
+					primary: "Create DB",
+					secondary: "Replicas",
+					font: "Plus Jakarta Sans",
+					fontCss: '"Plus Jakarta Sans", sans-serif',
+					note: "Edge SQLite · Bright aqua-mint #4FF8D2",
+					swatches: ["#13796A", "#D9FBF3", "#F5FCFB", "#0B2421"],
+					darkSwatches: ["#4FF8D2", "#0A1413", "#11302B", "#EBFDF9"],
+					url: "https://turso.tech/",
+					linkLabel: "turso.tech",
+				},
+				{
+					id: "convex",
+					name: "Convex",
+					cat: "SaaS & Product",
+					cls: "theme-convex",
+					brand: "Convex",
+					pill: "Realtime",
+					copy: "Warm parchment and matte charcoal surfaces paired with vermilion & gold hues.",
+					primary: "Push Schema",
+					secondary: "Functions",
+					font: "Archivo",
+					fontCss: '"Archivo", sans-serif',
+					note: "Warm sand · Vermilion #EE342F & marigold",
+					swatches: ["#EE342F", "#FEF0D1", "#FDFAF5", "#1D1B18"],
+					darkSwatches: ["#EE342F", "#F3B01C", "#191816", "#F7F4EE"],
+					url: "https://www.convex.dev/",
+					linkLabel: "convex.dev",
+				},
+				{
+					id: "grafana",
+					name: "Grafana",
+					cat: "SaaS & Product",
+					cls: "theme-grafana",
+					brand: "Grafana",
+					pill: "ALERTING",
+					copy: "High-contrast observability panels accented with signature Grafana amber orange.",
+					primary: "Explore Logs",
+					secondary: "Alert",
+					font: "Roboto · Mono",
+					fontCss: '"Roboto", sans-serif',
+					note: "Telemetry slate #181B1F · Amber #FF9830",
+					swatches: ["#F46800", "#FFF2E0", "#FFFFFF", "#1F2329"],
+					darkSwatches: ["#FF9830", "#181B1F", "#22252B", "#CCCCDC"],
+					url: "https://grafana.com/",
+					linkLabel: "grafana.com",
+				},
+				{
+					id: "datadog",
+					name: "Datadog",
+					cat: "SaaS & Product",
+					cls: "theme-datadog",
+					brand: "Datadog",
+					pill: "APM Live",
+					copy: "Metrics-rich monitoring console anchored by signature #632CA6 royal purple.",
+					primary: "Monitor",
+					secondary: "Traces",
+					font: "Plus Jakarta Sans",
+					fontCss: '"Plus Jakarta Sans", sans-serif',
+					note: "Datadog Purple #632CA6 · Crisp telemetry",
+					swatches: ["#632CA6", "#F3ECFC", "#FFFFFF", "#1E1829"],
+					darkSwatches: ["#774AA4", "#C49CFF", "#1A1524", "#F3EFFA"],
+					url: "https://www.datadoghq.com/",
+					linkLabel: "datadoghq.com",
+				},
+				{
+					id: "sentry",
+					name: "Sentry",
+					cat: "SaaS & Product",
+					cls: "theme-sentry",
+					brand: "SENTRY",
+					pill: "UNRESOLVED",
+					copy: "Deep aubergine error-tracking workspace lit by coral-rose & indigo buttons.",
+					primary: "Resolve",
+					secondary: "Stack Trace",
+					font: "Rubik",
+					fontCss: '"Rubik", sans-serif',
+					note: "Aubergine #362D59 · Indigo & rose coral",
+					swatches: ["#6C5FC7", "#FCEEF2", "#FFFFFF", "#2B2233"],
+					darkSwatches: ["#6C5FC7", "#F87195", "#1F192C", "#F4F2F7"],
+					url: "https://sentry.io/",
+					linkLabel: "sentry.io",
+				},
+
+				// Additional CSS Frameworks (+8)
+				{
+					id: "chakra",
+					name: "Chakra UI",
+					cat: "CSS Frameworks",
+					cls: "theme-chakra",
+					brand: "Chakra UI",
+					pill: "v3",
+					copy: "Clean accessible teal tokens, balanced spacing scales, and crisp dark slate.",
+					primary: "Get Started",
+					secondary: "Recipes",
+					font: "Inter",
+					fontCss: '"Inter", sans-serif',
+					note: "Accessible teal #319795 · Crisp slate gray",
+					swatches: ["#319795", "#E6FFFA", "#FFFFFF", "#1A202C"],
+					darkSwatches: ["#81E6D9", "#1A202C", "#2D3748", "#F7FAFC"],
+					url: "https://chakra-ui.com/",
+					linkLabel: "chakra-ui.com",
+				},
+				{
+					id: "uikit",
+					name: "UIkit",
+					cat: "CSS Frameworks",
+					cls: "theme-uikit",
+					brand: "UIKIT",
+					pill: "MODULAR",
+					copy: "European Swiss minimalist precision featuring uppercase buttons and flat geometry.",
+					primary: "Learn More",
+					secondary: "Components",
+					font: "Plus Jakarta Sans",
+					fontCss: '"Plus Jakarta Sans", sans-serif',
+					note: "Swiss flat 2px · Signature #1E87F0 blue",
+					swatches: ["#1E87F0", "#FFFFFF", "#E5E5E5", "#333333"],
+					darkSwatches: ["#1E87F0", "#222222", "#3A3A3A", "#EBEBEB"],
+					url: "https://getuikit.com/",
+					linkLabel: "getuikit.com",
+				},
+				{
+					id: "fomantic",
+					name: "Fomantic-UI",
+					cat: "CSS Frameworks",
+					cls: "theme-fomantic",
+					brand: "Fomantic UI",
+					pill: "Semantic",
+					copy: "Human-friendly semantic class tokens paired with Lato and vivid teal badges.",
+					primary: "Approve",
+					secondary: "Decline",
+					font: "Lato",
+					fontCss: '"Lato", sans-serif',
+					note: "Human semantic HTML · Lato · #2185D0 & Teal",
+					swatches: ["#2185D0", "#00B5AD", "#FFFFFF", "#333333"],
+					darkSwatches: ["#54C8FF", "#00B5AD", "#1B1C1D", "#E5E5E5"],
+					url: "https://fomantic-ui.com/",
+					linkLabel: "fomantic-ui.com",
+				},
+				{
+					id: "milligram",
+					name: "Milligram",
+					cat: "CSS Frameworks",
+					cls: "theme-milligram",
+					brand: "Milligram",
+					pill: "2kb gzip",
+					copy: "Ultra-minimal 2KB CSS framework highlighted by bright orchid purple actions.",
+					primary: "Get Started",
+					secondary: "Outlined",
+					font: "Roboto",
+					fontCss: '"Roboto", sans-serif',
+					note: "2KB minimalist · Orchid purple #9B4DCA",
+					swatches: ["#9B4DCA", "#F4EFFA", "#FFFFFF", "#606C76"],
+					darkSwatches: ["#9B4DCA", "#C084FC", "#181A1F", "#D1D5DB"],
+					url: "https://milligram.io/",
+					linkLabel: "milligram.io",
+				},
+				{
+					id: "spectre",
+					name: "Spectre.css",
+					cat: "CSS Frameworks",
+					cls: "theme-spectre",
+					brand: "Spectre.css",
+					pill: "Lightweight",
+					copy: "Crisp 2px indigo UI components built for compact, modern flexbox layouts.",
+					primary: "Download",
+					secondary: "Docs",
+					font: "System Sans",
+					fontCss: "system-ui, -apple-system, sans-serif",
+					note: "Compact 2px radius · Indigo #5755D9",
+					swatches: ["#5755D9", "#F1F1FC", "#FFFFFF", "#3B4351"],
+					darkSwatches: ["#5755D9", "#9392F2", "#1B1E26", "#E2E6EF"],
+					url: "https://picturepan2.github.io/spectre/",
+					linkLabel: "spectre.css",
+				},
+				{
+					id: "purecss",
+					name: "Pure.css",
+					cat: "CSS Frameworks",
+					cls: "theme-purecss",
+					brand: "PURE.CSS",
+					pill: "Tiny 3.7kb",
+					copy: "Modular Yahoo CSS baseline with timeless 2px buttons and neutral gray accents.",
+					primary: "Get Pure",
+					secondary: "Examples",
+					font: "System Sans",
+					fontCss: "system-ui, -apple-system, sans-serif",
+					note: "Modular Yahoo CSS · #0078E7 primary blue",
+					swatches: ["#0078E7", "#E6E6E6", "#FFFFFF", "#333333"],
+					darkSwatches: ["#0078E7", "#1A1D21", "#2E333A", "#E4E6EB"],
+					url: "https://purecss.io/",
+					linkLabel: "purecss.io",
+				},
+				{
+					id: "unocss",
+					name: "UnoCSS",
+					cat: "CSS Frameworks",
+					cls: "theme-unocss",
+					brand: "UnoCSS",
+					pill: "Atomic",
+					copy: "Instant atomic CSS engine aesthetic pairing calm neutral grays with Geist Mono.",
+					primary: "Configure",
+					secondary: "Presets",
+					font: "Geist · Geist Mono",
+					fontCss: '"Geist", sans-serif',
+					note: "Neutral atomic engine · Crisp hairline grays",
+					swatches: ["#404040", "#F4F4F5", "#FFFFFF", "#262626"],
+					darkSwatches: ["#D4D4D4", "#141414", "#262626", "#EBEBEB"],
+					url: "https://unocss.dev/",
+					linkLabel: "unocss.dev",
+				},
+				{
+					id: "beercss",
+					name: "Beer CSS",
+					cat: "CSS Frameworks",
+					cls: "theme-beercss",
+					brand: "Beer CSS",
+					pill: "MD3 HTML",
+					copy: "Semantic Material Design 3 HTML framework steeped in warm amber & honey tones.",
+					primary: "Cheers",
+					secondary: "Menu",
+					font: "Roboto",
+					fontCss: '"Roboto", sans-serif',
+					note: "Warm amber-gold MD3 · Semantic tags",
+					swatches: ["#B86E00", "#FFE0A3", "#FFF8F0", "#221B12"],
+					darkSwatches: ["#F5B440", "#4F3818", "#1C1711", "#F2E5D4"],
+					url: "https://www.beercss.com/",
+					linkLabel: "beercss.com",
+				},
+
+				// Additional Editor & Color Themes (+7)
+				{
+					id: "materialtheme",
+					name: "Material Deep Ocean",
+					cat: "Editor & Color Themes",
+					cls: "theme-materialtheme",
+					brand: "Material Theme",
+					pill: "Ocean",
+					copy: "Abyssal Deep Ocean dark & crisp Material Lighter accented with bright teal.",
+					primary: "Apply",
+					secondary: "Accent",
+					font: "Roboto Mono",
+					fontCss: '"Roboto Mono", monospace',
+					note: "Deep Ocean #0F111A & Lighter · Cyan #80CBC4",
+					swatches: ["#00ACC1", "#FAFAFA", "#E0F2F1", "#546E7A"],
+					darkSwatches: ["#0F111A", "#80CBC4", "#82AAFF", "#A6ACCD"],
+					url: "https://github.com/material-theme/vsc-material-theme",
+					linkLabel: "vsc-material-theme",
+				},
+				{
+					id: "palenight",
+					name: "Palenight",
+					cat: "Editor & Color Themes",
+					cls: "theme-palenight",
+					brand: "Palenight",
+					pill: "Operator",
+					copy: "Soft dusk twilight slate illuminated by muted orchid purple & icy cyan blue.",
+					primary: "Activate",
+					secondary: "Syntax",
+					font: "Fira Code",
+					fontCss: '"Fira Code", monospace',
+					note: "Twilight #292D3E · Orchid #C792EA & cyan",
+					swatches: ["#7C3AED", "#F4F5FA", "#EFE8FC", "#3A3F5C"],
+					darkSwatches: ["#292D3E", "#C792EA", "#89DDFF", "#BFC7D5"],
+					url: "https://github.com/whizkydee/vscode-material-palenight-theme",
+					linkLabel: "palenight-theme",
+				},
+				{
+					id: "moonlight",
+					name: "Moonlight II",
+					cat: "Editor & Color Themes",
+					cls: "theme-moonlight",
+					brand: "Moonlight",
+					pill: "II Italic",
+					copy: "Lush moonlit navy palette blending bright sky blue, lavender, and crisp teal.",
+					primary: "Switch",
+					secondary: "Tokens",
+					font: "JetBrains Mono",
+					fontCss: '"JetBrains Mono", monospace',
+					note: "Moonlit #1E2030 · Periwinkle & mint teal",
+					swatches: ["#4466D6", "#F3F5FC", "#E7ECFF", "#2C3252"],
+					darkSwatches: ["#1E2030", "#82AAFF", "#C099FF", "#4FD6BE"],
+					url: "https://github.com/atomiks/moonlight-vscode-theme",
+					linkLabel: "moonlight-vscode",
+				},
+				{
+					id: "horizon",
+					name: "Horizon Theme",
+					cat: "Editor & Color Themes",
+					cls: "theme-horizon",
+					brand: "Horizon",
+					pill: "Sunset",
+					copy: "Warm twilight dusk dark & peachy Horizon Bright with rose crimson accents.",
+					primary: "Sunset",
+					secondary: "Dawn",
+					font: "Source Code Pro",
+					fontCss: '"Source Code Pro", monospace',
+					note: "Sunset Dark & Peach Bright · Rose #E95678",
+					swatches: ["#DA103F", "#FDF0ED", "#FADAD1", "#332C36"],
+					darkSwatches: ["#1C1E26", "#E95678", "#FAB795", "#25B0BC"],
+					url: "https://github.com/jolaleye/horizon-theme-vscode",
+					linkLabel: "horizon-theme",
+				},
+				{
+					id: "andromeda",
+					name: "Andromeda",
+					cat: "Editor & Color Themes",
+					cls: "theme-andromeda",
+					brand: "Andromeda",
+					pill: "Bordered",
+					copy: "Deep space cosmic charcoal lit up by neon aqua cyan & electric magenta.",
+					primary: "Engage",
+					secondary: "Tokens",
+					font: "Share Tech Mono",
+					fontCss: '"Share Tech Mono", monospace',
+					note: "Cosmic gray #23262E · Cyan & hot magenta",
+					swatches: ["#009982", "#C40082", "#F4F7F8", "#23262E"],
+					darkSwatches: ["#23262E", "#00E8C6", "#FF00AA", "#D5CED9"],
+					url: "https://github.com/EliverLara/Andromeda",
+					linkLabel: "github.com/Andromeda",
+				},
+				{
+					id: "shadespurple",
+					name: "Shades of Purple",
+					cat: "Editor & Color Themes",
+					cls: "theme-shadespurple",
+					brand: "Shades Purple",
+					pill: "BOLD",
+					copy: "Bold indigo-purple coding canvas accented with unmistakable gold yellow #FAD000.",
+					primary: "Boost",
+					secondary: "Config",
+					font: "Fira Code",
+					fontCss: '"Fira Code", monospace',
+					note: "Royal purple #2D2B55 · Gold #FAD000 CTA",
+					swatches: ["#5D3FD3", "#FFF5CC", "#FAF7FF", "#2D2B55"],
+					darkSwatches: ["#2D2B55", "#FAD000", "#FF628C", "#FFFFFF"],
+					url: "https://github.com/ahmadawais/shades-of-purple-vscode",
+					linkLabel: "shades-of-purple",
+				},
+				{
+					id: "cobalt2",
+					name: "Cobalt2",
+					cat: "Editor & Color Themes",
+					cls: "theme-cobalt2",
+					brand: "Cobalt2",
+					pill: "Wes Bos",
+					copy: "Signature deep navy-blue coding canvas energized with golden yellow highlights.",
+					primary: "Run Code",
+					secondary: "Mint",
+					font: "Inconsolata",
+					fontCss: '"Inconsolata", monospace',
+					note: "Cobalt #193549 · Gold #FFC600 & mint",
+					swatches: ["#0050A4", "#F3F7FA", "#FFF3C4", "#193549"],
+					darkSwatches: ["#193549", "#FFC600", "#80FFBB", "#FFFFFF"],
+					url: "https://github.com/wesbos/cobalt2-vscode",
+					linkLabel: "wesbos/cobalt2",
+				},
+
+				// Additional Retro & Terminal (+5)
+				{
+					id: "bootstra386",
+					name: "BOOTSTRA.386",
+					cat: "Retro & Terminal",
+					cls: "theme-bootstra386",
+					brand: "C:\\DOS_386>",
+					pill: "EGA",
+					copy: "Chunky 1990 VGA/EGA Bootstrap theme in Perfect DOS VGA 437 cyan & lime.",
+					primary: "BOOT",
+					secondary: "BIOS",
+					font: "Perfect DOS VGA 437",
+					fontCss: '"Perfect DOS VGA 437 Win", "VT323", monospace',
+					note: "EGA DOS #000084 · Perfect DOS VGA 437",
+					swatches: ["#BBBBBB", "#000084", "#00AA00", "#55FFFF"],
+					darkSwatches: ["#000084", "#55FFFF", "#00AA00", "#FFFF55"],
+					url: "https://kristopolous.github.io/BOOTSTRA.386/",
+					linkLabel: "BOOTSTRA.386",
+				},
+				{
+					id: "rpgui",
+					name: "RPGUI (16-Bit RPG)",
+					cat: "Retro & Terminal",
+					cls: "theme-rpgui",
+					brand: "QUEST LOG",
+					pill: "LVL 99",
+					copy: "Medieval 16-bit wooden frames, parchment paper, and Chivo 900 game titles.",
+					primary: "Equip",
+					secondary: "Potion",
+					font: "Chivo",
+					fontCss: '"Chivo", sans-serif',
+					note: "16-bit RPG borders · RPGUI Chivo Black",
+					swatches: ["#E7D5B5", "#754C24", "#C89D54", "#3B2410"],
+					darkSwatches: ["#3B2F26", "#D27D2C", "#A34D1D", "#F7E4BC"],
+					url: "https://ronenness.github.io/RPGUI/",
+					linkLabel: "RPGUI",
+				},
+				{
+					id: "doodlecss",
+					name: "DoodleCSS",
+					cat: "Retro & Terminal",
+					cls: "theme-doodlecss",
+					brand: "Doodle Box",
+					pill: "Sketch",
+					copy: "Loose dashed ink frames and playful handwritten Short Stack typography.",
+					primary: "Scribble",
+					secondary: "Erase",
+					font: "Short Stack",
+					fontCss: '"Short Stack", cursive, sans-serif',
+					note: "Dashed sketch lines · Short Stack handwritten",
+					swatches: ["#FDFDFD", "#2B2B2B", "#FFF0A8", "#2B2B2B"],
+					darkSwatches: ["#202327", "#F3F3F3", "#3A3622", "#FDE68A"],
+					url: "https://chr15m.github.io/DoodleCSS/",
+					linkLabel: "DoodleCSS",
+				},
+				{
+					id: "ghostty",
+					name: "Ghostty Terminal",
+					cat: "Retro & Terminal",
+					cls: "theme-ghostty",
+					brand: "ghostty:~$",
+					pill: "GPU",
+					copy: "Native macOS/Linux GPU terminal chrome in crisp slate and electric prompt blue.",
+					primary: "New Split",
+					secondary: "Config",
+					font: "JetBrains Mono",
+					fontCss: '"JetBrains Mono", monospace',
+					note: "Native terminal · Crisp slate & prompt blue",
+					swatches: ["#2563EB", "#F8FAFC", "#DBEAFE", "#0F172A"],
+					darkSwatches: ["#151924", "#3B82F6", "#60A5FA", "#E2E8F0"],
+					url: "https://ghostty.org/",
+					linkLabel: "ghostty.org",
+				},
+				{
+					id: "wezterm",
+					name: "WezTerm",
+					cat: "Retro & Terminal",
+					cls: "theme-wezterm",
+					brand: "wezterm",
+					pill: "MUX",
+					copy: "Multiplexed Lua-configured terminal aesthetic with rich plum accents & Ubuntu Mono.",
+					primary: "Spawn Tab",
+					secondary: "Pane",
+					font: "Ubuntu Mono",
+					fontCss: '"Ubuntu Mono", monospace',
+					note: "Ubuntu Mono · Plum #7C3AED terminal",
+					swatches: ["#7C3AED", "#F9F7FF", "#EDE9FE", "#1F1B2E"],
+					darkSwatches: ["#1B1826", "#7C3AED", "#C084FC", "#E9E4F5"],
+					url: "https://wezterm.org/",
+					linkLabel: "wezterm.org",
+				},
+
+				// Additional Editorial & Tactile (+6)
+				{
+					id: "wiredjs",
+					name: "Wired Elements",
+					cat: "Editorial & Tactile",
+					cls: "theme-wiredjs",
+					brand: "Wireframe",
+					pill: "SVG Ink",
+					copy: "Wobbly hand-inked wireframe UI components for rapid tactile prototyping.",
+					primary: "Click Me",
+					secondary: "Note",
+					font: "Gloria Hallelujah",
+					fontCss: '"Gloria Hallelujah", cursive',
+					note: "Hand-drawn wireframe · Paper ink chrome",
+					swatches: ["#FFFFFF", "#1A1A1A", "#FEF08A", "#0369A1"],
+					darkSwatches: ["#1C1C1E", "#E4E4E7", "#38BDF8", "#FDE047"],
+					url: "https://wiredjs.com/",
+					linkLabel: "wiredjs.com",
+				},
+				{
+					id: "stripepress",
+					name: "Stripe Press",
+					cat: "Editorial & Tactile",
+					cls: "theme-stripepress",
+					brand: "Stripe Press",
+					pill: "Hardcover",
+					copy: "Clothbound publishing sensibility in deep emerald bookbinding & cream pages.",
+					primary: "Order Book",
+					secondary: "Excerpt",
+					font: "EB Garamond",
+					fontCss: '"EB Garamond", Georgia, serif',
+					note: "Book cloth emerald #0A4D44 · Warm cream",
+					swatches: ["#0A4D44", "#FAF6EE", "#E2EDE9", "#0A362E"],
+					darkSwatches: ["#0A362E", "#FAF6EE", "#134A40", "#B2E6D8"],
+					url: "https://press.stripe.com/",
+					linkLabel: "press.stripe.com",
+				},
+				{
+					id: "ftorigami",
+					name: "FT Origami",
+					cat: "Editorial & Tactile",
+					cls: "theme-ftorigami",
+					brand: "FINANCIAL TIMES",
+					pill: "Briefing",
+					copy: "Signature salmon-pink #FFF1E5 newsprint paired with Oxford teal & claret ink.",
+					primary: "Subscribe",
+					secondary: "Opinion",
+					font: "Playfair Display",
+					fontCss: '"Playfair Display", Georgia, serif',
+					note: "FT Salmon #FFF1E5 · Teal #0D7680 · Playfair",
+					swatches: ["#FFF1E5", "#0D7680", "#990F3D", "#33302E"],
+					darkSwatches: ["#262220", "#0F8E99", "#FF7AA8", "#FFF1E5"],
+					url: "https://origami.ft.com/",
+					linkLabel: "origami.ft.com",
+				},
+				{
+					id: "arena",
+					name: "Are.na Minimal",
+					cat: "Editorial & Tactile",
+					cls: "theme-arena",
+					brand: "Are.na **",
+					pill: "Channel",
+					copy: "Raw Swiss research-index minimalism with crisp 1px rules and muted blocks.",
+					primary: "Connect",
+					secondary: "Block",
+					font: "Archivo",
+					fontCss: '"Archivo", Arial, sans-serif',
+					note: "Raw archival blocks · 0px flat neutral",
+					swatches: ["#222222", "#F7F7F7", "#FFFFFF", "#CBCBCB"],
+					darkSwatches: ["#171717", "#E5E5E5", "#222222", "#404040"],
+					url: "https://www.are.na/",
+					linkLabel: "are.na",
+				},
+				{
+					id: "matchacss",
+					name: "Matcha.css",
+					cat: "Editorial & Tactile",
+					cls: "theme-matchacss",
+					brand: "matcha.css",
+					pill: "Classless",
+					copy: "Calming matcha-green semantic styling with effortless light & dark elegance.",
+					primary: "Steep",
+					secondary: "Syntax",
+					font: "Inter",
+					fontCss: '"Inter", sans-serif',
+					note: "Calming matcha #4E9F3D · Semantic HTML",
+					swatches: ["#4E9F3D", "#E8F5E9", "#FFFFFF", "#2B303A"],
+					darkSwatches: ["#51A05D", "#161B22", "#193320", "#E6EDF3"],
+					url: "https://matcha.mizu.sh/",
+					linkLabel: "matcha.mizu.sh",
+				},
+				{
+					id: "sakuracss",
+					name: "Sakura.css",
+					cat: "Editorial & Tactile",
+					cls: "theme-sakuracss",
+					brand: "sakura",
+					pill: "blossom",
+					copy: "Drop-in editorial CSS in cherry-blossom burgundy light & Vader dark mode.",
+					primary: "Bloom",
+					secondary: "Docs",
+					font: "Noto Sans · System",
+					fontCss: '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+					note: "Noto Sans · Blossom #982C61 & Vader dark",
+					swatches: ["#982C61", "#F9F9F9", "#1D7484", "#4A4A4A"],
+					darkSwatches: ["#222222", "#F08ABA", "#FFFFFF", "#C9C9C9"],
+					url: "https://oxal.org/projects/sakura/",
+					linkLabel: "sakura.css",
+				},
+			];
+
+			const CATEGORIES = [
+				"All",
+				"Design Systems",
+				"SaaS & Product",
+				"Editor & Color Themes",
+				"CSS Frameworks",
+				"Retro & Terminal",
+				"Editorial & Tactile",
+			];
+
+			const SUN_SVG =
+				'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+			const MOON_SVG =
+				'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+			let activeCategory = "All";
+			let searchQuery = "";
+			let toastTimer = null;
+			let activeModalThemeId = null;
+			let activeModalTab = "Overview";
+			let activeViewTransition = null;
+			let fallbackToggleTimer = null;
+			// Per-card overrides; cleared when global Dark/Light mode is toggled so all cards sync.
+			let cardModes = {};
+
+			const gridEl = document.getElementById("themes-grid");
+			const stripEl = document.getElementById("category-strip");
+			const countEl = document.getElementById("count-label");
+			const totalBadgeEl = document.getElementById("total-badge");
+			const toastEl = document.getElementById("toast");
+			const toastTextEl = document.getElementById("toast-text");
+			const searchEl = document.getElementById("search");
+			const dialogEl = document.getElementById("theme-dialog");
+			const modalIndexEl = document.getElementById("modal-index");
+			const modalTitleEl = document.getElementById("modal-title");
+			const modalCatEl = document.getElementById("modal-cat");
+			const modalFontEl = document.getElementById("modal-font");
+			const modalSwatchesEl = document.getElementById("modal-swatches");
+			const modalThemeToggleEl = document.getElementById("modal-theme-toggle");
+			const modalVisitEl = document.getElementById("modal-visit");
+			const modalCloseEl = document.getElementById("modal-close");
+			const modalBodyEl = document.getElementById("modal-body");
+
+			function getGlobalMode() {
+				return document.documentElement.getAttribute("data-theme") === "light"
+					? "light"
+					: "dark";
+			}
+
+			function getCardMode(id) {
+				return cardModes[id] || getGlobalMode();
+			}
+
+			function runRadialThemeChange(event, triggerEl, applyChange) {
+				if (activeViewTransition && typeof activeViewTransition.skipTransition === "function") {
+					try {
+						activeViewTransition.skipTransition();
+					} catch {}
+				}
+				clearTimeout(fallbackToggleTimer);
+
+				const rect = triggerEl && triggerEl.getBoundingClientRect ? triggerEl.getBoundingClientRect() : null;
+				const x =
+					event && typeof event.clientX === "number" && event.clientX > 0
+						? event.clientX
+						: rect
+							? rect.left + rect.width / 2
+							: window.innerWidth / 2;
+				const y =
+					event && typeof event.clientY === "number" && event.clientY > 0
+						? event.clientY
+						: rect
+							? rect.top + rect.height / 2
+							: window.innerHeight / 2;
+
+				const endRadius = Math.hypot(
+					Math.max(x, window.innerWidth - x),
+					Math.max(y, window.innerHeight - y),
+				);
+
+				const reducedMotion =
+					typeof window.matchMedia === "function" &&
+					window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+				if (typeof document.startViewTransition === "function" && !reducedMotion) {
+					const transition = document.startViewTransition(() => {
+						document.documentElement.classList.add("vt-switching");
+						applyChange();
+						void document.documentElement.offsetHeight;
+					});
+					activeViewTransition = transition;
+					transition.ready
+						.then(() => {
+							document.documentElement.animate(
+								{
+									clipPath: [
+										`circle(0px at ${x}px ${y}px)`,
+										`circle(${endRadius}px at ${x}px ${y}px)`,
+									],
+								},
+								{
+									delay: 90,
+									duration: 780,
+									fill: "both",
+									easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+									pseudoElement: "::view-transition-new(root)",
+								},
+							);
+						})
+						.catch(() => {});
+					transition.finished.finally(() => {
+						if (activeViewTransition === transition) activeViewTransition = null;
+						document.documentElement.classList.remove("vt-switching");
+					});
+				} else if (!reducedMotion) {
+					fallbackToggleTimer = setTimeout(() => {
+						applyChange();
+					}, 120);
+				} else {
+					applyChange();
+				}
+			}
+
+			function showToast(msg) {
+				toastTextEl.textContent = msg;
+				toastEl.classList.add("show");
+				clearTimeout(toastTimer);
+				toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+			}
+
+			function esc(s) {
+				return String(s).replace(
+					/[&<>"']/g,
+					(c) =>
+						({
+							"&": "&amp;",
+							"<": "&lt;",
+							">": "&gt;",
+							'"': "&quot;",
+							"'": "&#39;",
+						})[c],
+				);
+			}
+
+			function renderCategories() {
+				const counts = { All: THEMES.length };
+				for (const t of THEMES) counts[t.cat] = (counts[t.cat] || 0) + 1;
+
+				stripEl.innerHTML = CATEGORIES.map((cat) => {
+					const active = activeCategory === cat ? " active" : "";
+					return `<button type="button" role="tab" aria-selected="${activeCategory === cat}" class="tab-trigger${active}" data-cat="${esc(cat)}">${esc(cat)} (${counts[cat] || 0})</button>`;
+				}).join("");
+
+				stripEl.querySelectorAll(".tab-trigger").forEach((btn) => {
+					btn.addEventListener("click", () => {
+						activeCategory = btn.getAttribute("data-cat");
+						renderCategories();
+						renderThemes();
+					});
+				});
+			}
+
+			function renderSwatches(palette) {
+				return palette
+					.map(
+						(hex) =>
+							`<span class="swatch-dot" title="${esc(hex)}" style="background:${esc(hex)}"></span>`,
+					)
+					.join("");
+			}
+
+			function syncCardDom(id) {
+				const t = THEMES.find((x) => x.id === id);
+				if (!t) return;
+				const mode = getCardMode(id);
+				const stage = gridEl.querySelector(`[data-stage-id="${id}"]`);
+				const uiCard = gridEl.querySelector(`[data-uicard-id="${id}"]`);
+				const swatchEl = gridEl.querySelector(`[data-swatches="${id}"]`);
+				const btn = gridEl.querySelector(`[data-card-toggle="${id}"]`);
+				if (stage) stage.setAttribute("data-ui-mode", mode);
+				if (uiCard) uiCard.setAttribute("data-ui-mode", mode);
+				if (swatchEl) {
+					const palette =
+						mode === "dark" && t.darkSwatches ? t.darkSwatches : t.swatches;
+					swatchEl.innerHTML = renderSwatches(palette);
+				}
+				if (btn) {
+					btn.innerHTML = `${mode === "dark" ? MOON_SVG : SUN_SVG}<span>${mode === "dark" ? "Dark" : "Light"}</span>`;
+					btn.title = `Preview in ${mode === "dark" ? "Light" : "Dark"} mode`;
+				}
+			}
+
+			function getTabBodyHtml(t, tab) {
+				if (tab === "Tokens") {
+					return `<div class="kit-alert"><strong>Typography:</strong> ${esc(t.font)} · <strong>Notes:</strong> ${esc(t.note)}</div>`;
+				}
+				if (tab === "Activity") {
+					return `<div class="kit-alert">✓ Deployment #248 passed verification in 14s using ${esc(t.brand)} tokens.</div>`;
+				}
+				return `<div class="kit-alert">${esc(t.copy)}</div>`;
+			}
+
+			function renderDialog(id) {
+				const t = THEMES.find((x) => x.id === id);
+				if (!t) return;
+				const num = String(THEMES.indexOf(t) + 1).padStart(2, "0");
+				const mode = getCardMode(id);
+				const stageCls = t.stage ? ` ${t.stage}` : "";
+				const palette =
+					mode === "dark" && t.darkSwatches ? t.darkSwatches : t.swatches;
+
+				modalIndexEl.textContent = num;
+				modalTitleEl.textContent = t.name;
+				modalTitleEl.style.fontFamily = t.fontCss;
+				modalCatEl.textContent = t.cat;
+				modalFontEl.textContent = t.font;
+				modalSwatchesEl.innerHTML = renderSwatches(palette);
+				modalThemeToggleEl.innerHTML = `${mode === "dark" ? MOON_SVG : SUN_SVG}<span>${mode === "dark" ? "Dark" : "Light"}</span>`;
+				modalThemeToggleEl.title = `Switch preview to ${mode === "dark" ? "Light" : "Dark"} mode`;
+				modalVisitEl.href = t.url;
+				modalVisitEl.textContent = `${t.linkLabel} ↗`;
+
+				modalBodyEl.innerHTML = `
+					<div class="preview-stage${stageCls} modal-stage" data-ui-mode="${mode}" id="modal-stage">
+						<div class="ui-card kit-surface ${esc(t.cls)}" data-ui-mode="${mode}" id="modal-uicard">
+							<div class="ui-top">
+								<div class="ui-brand">${esc(t.brand)}</div>
+								<div class="kit-row">
+									<span class="ui-pill">${esc(t.pill)}</span>
+									<span class="kit-badge-outline">${esc(mode.toUpperCase())}</span>
+								</div>
+							</div>
+
+							<div class="kit-grid">
+								<section class="kit-panel">
+									<div class="kit-panel-label">Buttons &amp; Badges</div>
+									<div class="kit-row">
+										<button type="button" class="ui-btn" data-kit-demo="${esc(t.primary)}">${esc(t.primary)}</button>
+										<button type="button" class="ui-btn ui-btn-sec" data-kit-demo="${esc(t.secondary)}">${esc(t.secondary)}</button>
+										<button type="button" class="ui-btn kit-btn-ghost" data-kit-demo="Ghost Action">Ghost</button>
+										<button type="button" class="ui-btn kit-btn-disabled" disabled>Disabled</button>
+									</div>
+									<div class="kit-row">
+										<span class="ui-pill">${esc(t.pill)}</span>
+										<span class="kit-badge-outline">Active</span>
+										<span class="kit-badge-outline">v2.4.0</span>
+									</div>
+								</section>
+
+								<section class="kit-panel">
+									<div class="kit-panel-label">Inputs &amp; Controls</div>
+									<div class="kit-field">
+										<label class="kit-label" for="kit-input-name">Workspace</label>
+										<input id="kit-input-name" class="kit-input" type="text" value="${esc(t.brand)} Studio" placeholder="Enter name..." />
+									</div>
+									<div class="kit-field">
+										<label class="kit-label" for="kit-select-env">Environment</label>
+										<select id="kit-select-env" class="kit-select">
+											<option>Production (Edge)</option>
+											<option>Staging Preview</option>
+											<option>Local Sandbox</option>
+										</select>
+									</div>
+									<div class="kit-controls-row">
+										<label class="kit-check-label">
+											<input type="checkbox" checked />
+											<span>Sync Tokens</span>
+										</label>
+										<label class="kit-check-label">
+											<input type="radio" name="kit-density" checked />
+											<span>Comfortable</span>
+										</label>
+										<label class="kit-check-label">
+											<input type="radio" name="kit-density" />
+											<span>Compact</span>
+										</label>
+										<button type="button" class="kit-switch-btn" role="switch" aria-checked="true" aria-label="Toggle live sync" id="kit-switch-sync">
+											<span class="kit-switch-thumb"></span>
+										</button>
+									</div>
+								</section>
+
+								<section class="kit-panel">
+									<div class="kit-panel-label">Navigation, Tabs &amp; Progress</div>
+									<div class="kit-breadcrumb">Home / ${esc(t.cat)} / <strong>${esc(t.brand)}</strong></div>
+									<div class="kit-tabs" role="tablist">
+										${["Overview", "Tokens", "Activity"].map((tab) => `<button type="button" role="tab" class="kit-tab${activeModalTab === tab ? " active" : ""}" data-kit-tab="${tab}">${tab}</button>`).join("")}
+									</div>
+									<div id="kit-tab-panel">${getTabBodyHtml(t, activeModalTab)}</div>
+									<div class="kit-progress-wrap">
+										<div class="kit-progress-head"><span>Build Quota</span><span>74%</span></div>
+										<div class="kit-progress-track"><div class="kit-progress-fill"></div></div>
+									</div>
+								</section>
+
+								<section class="kit-panel">
+									<div class="kit-panel-label">Stats, Users &amp; Table</div>
+									<div class="kit-kpi-row">
+										<div class="kit-kpi">
+											<div class="kit-kpi-sub">Active Users</div>
+											<div class="kit-kpi-num">14,820</div>
+										</div>
+										<div class="kit-kpi">
+											<div class="kit-kpi-sub">Latency</div>
+											<div class="kit-kpi-num">18 ms</div>
+										</div>
+									</div>
+									<div class="kit-avatar-row">
+										<div class="kit-user">
+											<span class="kit-avatar">AR</span>
+											<div>
+												<div style="font-size:0.74rem;font-weight:600">Alex Rivera</div>
+												<div style="font-size:0.66rem;opacity:0.72">Design Systems Lead</div>
+											</div>
+										</div>
+										<span class="ui-pill">Admin</span>
+									</div>
+									<table class="kit-table">
+										<thead>
+											<tr><th>Token</th><th>Role</th><th>Status</th></tr>
+										</thead>
+										<tbody>
+											<tr><td>${esc(palette[0])}</td><td>Primary</td><td>Ready</td></tr>
+											<tr><td>${esc(palette[2])}</td><td>Surface</td><td>Synced</td></tr>
+										</tbody>
+									</table>
+								</section>
+							</div>
+							<div class="kit-footer">
+								<span class="kit-footer-note">Component Kit · ${esc(mode.toUpperCase())}</span>
+								<div class="kit-row">
+									<button type="button" class="ui-btn ui-btn-sec" data-kit-demo="Reset ${esc(t.name)}">Reset</button>
+									<button type="button" class="ui-btn" data-kit-demo="Apply ${esc(t.name)}">Apply Changes</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				`;
+
+				modalBodyEl.querySelectorAll("[data-kit-demo]").forEach((b) => {
+					b.addEventListener("click", () => {
+						showToast(`Triggered "${b.getAttribute("data-kit-demo")}" in ${t.name}`);
+					});
+				});
+
+				const swBtn = document.getElementById("kit-switch-sync");
+				if (swBtn) {
+					swBtn.addEventListener("click", () => {
+						const next = swBtn.getAttribute("aria-checked") !== "true";
+						swBtn.setAttribute("aria-checked", String(next));
+						showToast(`Switch toggled ${next ? "ON" : "OFF"}`);
+					});
+				}
+
+				modalBodyEl.querySelectorAll("[data-kit-tab]").forEach((tabBtn) => {
+					tabBtn.addEventListener("click", () => {
+						activeModalTab = tabBtn.getAttribute("data-kit-tab");
+						modalBodyEl.querySelectorAll("[data-kit-tab]").forEach((el) => {
+							el.classList.toggle("active", el.getAttribute("data-kit-tab") === activeModalTab);
+						});
+						const panelEl = document.getElementById("kit-tab-panel");
+						if (panelEl) panelEl.innerHTML = getTabBodyHtml(t, activeModalTab);
+					});
+				});
+			}
+
+			function openThemeDialog(id) {
+				activeModalThemeId = id;
+				activeModalTab = "Overview";
+				renderDialog(id);
+				dialogEl.hidden = false;
+				document.body.style.overflow = "hidden";
+			}
+
+			function closeThemeDialog() {
+				activeModalThemeId = null;
+				dialogEl.hidden = true;
+				document.body.style.overflow = "";
+			}
+
+			modalCloseEl.addEventListener("click", closeThemeDialog);
+			dialogEl.addEventListener("click", (e) => {
+				if (e.target === dialogEl) closeThemeDialog();
+			});
+
+			modalThemeToggleEl.addEventListener("click", (e) => {
+				if (!activeModalThemeId) return;
+				const id = activeModalThemeId;
+				const t = THEMES.find((x) => x.id === id);
+				if (!t) return;
+				const nextMode = getCardMode(id) === "dark" ? "light" : "dark";
+				runRadialThemeChange(e, modalThemeToggleEl, () => {
+					cardModes[id] = nextMode;
+					syncCardDom(id);
+					renderDialog(id);
+				});
+				showToast(`${t.name} → ${nextMode} mode`);
+			});
+
+			function renderThemes() {
+				const q = searchQuery.trim().toLowerCase();
+				const filtered = THEMES.filter((t) => {
+					if (activeCategory !== "All" && t.cat !== activeCategory)
+						return false;
+					if (!q) return true;
+					return [t.name, t.cat, t.font, t.copy, t.note, t.linkLabel]
+						.join(" ")
+						.toLowerCase()
+						.includes(q);
+				});
+
+				totalBadgeEl.textContent = `${THEMES.length} themes`;
+				countEl.textContent = `Showing ${filtered.length} of ${THEMES.length} real-world themes`;
+
+				if (filtered.length === 0) {
+					gridEl.innerHTML = `<div class="card" style="grid-column: 1 / -1; padding: 48px; text-align: center; color: var(--muted-foreground);">No matching themes found.</div>`;
+					return;
+				}
+
+				gridEl.innerHTML = filtered
+					.map((t) => {
+						const num = String(THEMES.indexOf(t) + 1).padStart(2, "0");
+						const mode = getCardMode(t.id);
+						const stageCls = t.stage ? ` ${t.stage}` : "";
+						const palette =
+							mode === "dark" && t.darkSwatches ? t.darkSwatches : t.swatches;
+						const dots = renderSwatches(palette);
+						const modeIcon = mode === "dark" ? MOON_SVG : SUN_SVG;
+						const modeLabel = mode === "dark" ? "Dark" : "Light";
+
+						return `
+          <article class="card" data-card-id="${esc(t.id)}">
+            <div class="card-header">
+              <div style="min-width:0">
+                <div class="card-title-row">
+                  <span class="card-index">${num}</span>
+                  <h2 class="card-title" style="font-family: ${esc(t.fontCss)}">${esc(t.name)}</h2>
+                </div>
+                <div class="card-meta">
+                  <span class="shadcn-badge">${esc(t.cat)}</span>
+                  <span class="shadcn-badge outline card-font-badge" title="Authentic font: ${esc(t.font)}">${esc(t.font)}</span>
+                </div>
+              </div>
+              <div class="card-header-right">
+                <div class="swatch-row" data-swatches="${esc(t.id)}">${dots}</div>
+                <button type="button" class="card-mode-btn" data-card-toggle="${esc(t.id)}" title="Preview in ${mode === "dark" ? "Light" : "Dark"} mode" aria-label="Toggle ${esc(t.name)} dark or light preview">
+                  ${modeIcon}<span>${modeLabel}</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-content">
+              <div class="preview-stage${stageCls}" data-ui-mode="${mode}" data-stage-id="${esc(t.id)}">
+                <div class="ui-card ${esc(t.cls)}" data-ui-mode="${mode}" data-uicard-id="${esc(t.id)}">
+                  <div class="ui-top">
+                    <div class="ui-brand">${esc(t.brand)}</div>
+                    <span class="ui-pill">${esc(t.pill)}</span>
+                  </div>
+                  <p class="ui-copy">${esc(t.copy)}</p>
+                  <div class="ui-actions">
+                    <button type="button" class="ui-btn" data-demo="${esc(t.name)}">${esc(t.primary)}</button>
+                    <button type="button" class="ui-btn ui-btn-sec" data-demo="${esc(t.name)}">${esc(t.secondary)}</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <span class="card-note" title="${esc(t.note)}">${esc(t.note)}</span>
+              <div class="card-actions">
+                <button type="button" class="btn btn-outline" data-open-dialog="${esc(t.id)}">Components</button>
+                <a class="btn btn-default" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer" title="Visit ${esc(t.url)}">${esc(t.linkLabel)} ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+					})
+					.join("");
+
+				gridEl.querySelectorAll("[data-card-toggle]").forEach((btn) => {
+					btn.addEventListener("click", (e) => {
+						const id = btn.getAttribute("data-card-toggle");
+						const t = THEMES.find((x) => x.id === id);
+						if (!t) return;
+						const nextMode = getCardMode(id) === "dark" ? "light" : "dark";
+						runRadialThemeChange(e, btn, () => {
+							cardModes[id] = nextMode;
+							syncCardDom(id);
+							if (activeModalThemeId === id && !dialogEl.hidden) {
+								renderDialog(id);
+							}
+						});
+						showToast(`${t.name} → ${nextMode} mode`);
+					});
+				});
+
+				gridEl.querySelectorAll("[data-open-dialog]").forEach((btn) => {
+					btn.addEventListener("click", () => {
+						openThemeDialog(btn.getAttribute("data-open-dialog"));
+					});
+				});
+
+				gridEl.querySelectorAll(".ui-btn").forEach((btn) => {
+					btn.addEventListener("click", () => {
+						showToast(
+							`Previewed "${btn.textContent}" (${btn.getAttribute("data-demo")})`,
+						);
+					});
+				});
+			}
+
+			searchEl.addEventListener("input", (e) => {
+				searchQuery = e.target.value;
+				renderThemes();
+			});
+
+			document.addEventListener("keydown", (e) => {
+				if (e.key === "Escape" && activeModalThemeId) {
+					closeThemeDialog();
+					return;
+				}
+				if (
+					(e.key === "/" ||
+						((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) &&
+					document.activeElement !== searchEl &&
+					!activeModalThemeId
+				) {
+					e.preventDefault();
+					searchEl.focus();
+				}
+			});
+
+			const toggleBtn = document.getElementById("toggle-theme");
+			const themeIconEl = document.getElementById("theme-icon");
+			function syncThemeIcon() {
+				const isLight = getGlobalMode() === "light";
+				themeIconEl.innerHTML = isLight
+					? '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'
+					: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
+			}
+			syncThemeIcon();
+
+			toggleBtn.addEventListener("click", (e) => {
+				const next = getGlobalMode() === "light" ? "dark" : "light";
+				runRadialThemeChange(e, toggleBtn, () => {
+					document.documentElement.setAttribute("data-theme", next);
+					try {
+						localStorage.setItem("themes_gallery_mode", next);
+					} catch {}
+					// Sync every card back to the newly selected global dark/light mode
+					cardModes = {};
+					syncThemeIcon();
+					renderThemes();
+					if (activeModalThemeId && !dialogEl.hidden) {
+						renderDialog(activeModalThemeId);
+					}
+				});
+				showToast(`All themes switched to ${next} mode`);
+			});
+
+			renderCategories();
+			renderThemes();
+
+			const urlParams = new URLSearchParams(
+				(typeof window !== "undefined" && window.location && window.location.search) || "",
+			);
+			const reqMode = urlParams.get("mode");
+			if (reqMode === "light" || reqMode === "dark") {
+				document.documentElement.setAttribute("data-theme", reqMode);
+				cardModes = {};
+				syncThemeIcon();
+				renderThemes();
+			}
+			const reqTheme = urlParams.get("theme");
+			if (reqTheme && THEMES.some((x) => x.id === reqTheme)) {
+				openThemeDialog(reqTheme);
+			}
+		</script>
 	</body>
 </html>
