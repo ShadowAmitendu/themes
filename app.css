@@ -585,19 +585,9 @@ code, pre {
   border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: flex-end;
+  gap: 8px;
   margin-top: auto;
-}
-
-.card-note {
-  font-size: 0.73rem;
-  color: var(--muted-foreground);
-  flex: 1;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .card-actions {
